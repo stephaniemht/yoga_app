@@ -33,7 +33,13 @@ class HikesController < ApplicationController
     @hike = Hike.find(params[:id])
     Rails.logger.info "PARAMS HIKE: #{params[:hike].inspect}"
 
-    if @hike.update(hike_params)
+    attributes = hike_params
+    # Assigner des photos remplacerait celles du carrousel : on les ajoute après
+    new_carousel_photos = attributes.delete(:carousel_photos)
+
+    if @hike.update(attributes)
+      remove_carousel_photos
+      @hike.carousel_photos.attach(new_carousel_photos) if new_carousel_photos.present?
       redirect_to hike_path(@hike), notice: "La randonnée a bien été mise à jour."
     else
       render :edit, status: :unprocessable_entity
@@ -46,27 +52,14 @@ class HikesController < ApplicationController
     redirect_to hikes_path, notice: "La randonnée a bien été supprimée."
   end
 
-  def destroy_carousel_photo
-    @hike = Hike.find(params[:id])
-
-    # sécurité : admin only
-    unless user_signed_in? && current_user.admin?
-      redirect_to @hike, alert: "Accès non autorisé."
-      return
-    end
-
-    attachment = @hike.carousel_photos.attachments.find_by(id: params[:attachment_id])
-
-    if attachment
-      attachment.purge
-      redirect_to edit_hike_path(@hike), notice: "Photo supprimée."
-    else
-      redirect_to edit_hike_path(@hike), alert: "Photo introuvable."
-    end
-  end
-
-
   private
+
+  # Photos cochées dans le formulaire, supprimées avec les autres modifications (admin only)
+  def remove_carousel_photos
+    return unless current_user.admin?
+
+    @hike.carousel_photos.attachments.where(id: params[:remove_carousel_photo_ids]).each(&:purge)
+  end
 
   def hike_params
     permitted = params.require(:hike).permit(

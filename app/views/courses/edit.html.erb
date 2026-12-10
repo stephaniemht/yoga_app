@@ -92,6 +92,7 @@
             <div class="schedule-row"
                  data-course-recurring-target="slot"
                  data-index="<%= index + 1 %>">
+              <%= cs_form.hidden_field :_destroy, value: "0", data: { "course-recurring-target": "destroy" } %>
               <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                 <div style="flex: 1 1 180px;">
                   <%= cs_form.label :weekday, "Jour ##{index + 1}" %>

@@ -119,6 +119,46 @@
   margin-top: 24px;
 }
 
+/* Photos du carrousel : ✕ coche la photo, retirée à l'enregistrement */
+.carousel-edit-thumb {
+  cursor: pointer;
+  margin: 0;
+}
+
+.carousel-remove-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.carousel-delete-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-weight: 600;
+}
+
+.carousel-remove-toggle:checked ~ img {
+  opacity: 0.3;
+}
+
+.carousel-remove-toggle:checked ~ .carousel-delete-btn {
+  background: #c0392b;
+}
+
+.carousel-remove-toggle:focus-visible ~ .carousel-delete-btn {
+  outline: 2px solid #c0392b;
+  outline-offset: 2px;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .new-course-wrapper h1,

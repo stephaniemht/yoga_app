@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["checkbox", "block", "countBlock", "count", "slot"]
+  static targets = ["checkbox", "block", "countBlock", "count", "slot", "destroy"]
 
   connect() {
     this.toggle()       // afficher/masquer le bloc récurrence
@@ -20,9 +20,7 @@ export default class extends Controller {
       this.countBlockTarget.classList.add("is-hidden")
 
       // on masque tous les créneaux
-      this.slotTargets.forEach((slot) => {
-        slot.classList.add("is-hidden")
-      })
+      this.slotTargets.forEach((slot) => this.showSlot(slot, false))
     }
   }
 
@@ -39,13 +37,13 @@ export default class extends Controller {
     }
 
     this.slotTargets.forEach((slot) => {
-      const index = parseInt(slot.dataset.index, 10)
-
-      if (index <= n) {
-        slot.classList.remove("is-hidden")
-      } else {
-        slot.classList.add("is-hidden")
-      }
+      this.showSlot(slot, parseInt(slot.dataset.index, 10) <= n)
     })
+  }
+
+  // Un créneau masqué est supprimé à l'enregistrement
+  showSlot(slot, visible) {
+    slot.classList.toggle("is-hidden", !visible)
+    slot.querySelector("[data-course-recurring-target='destroy']").value = visible ? "0" : "1"
   }
 }
