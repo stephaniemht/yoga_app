@@ -6,6 +6,11 @@ Rails.application.routes.draw do
   get "/politique-de-confidentialite", to: "pages#privacy_policy", as: :privacy_policy
   get "/mentions-legales", to: "pages#legal_mentions", as: :legal_mentions
   get "/randonnee", to: "pages#randonnee", as: :randonnee
+  get "/sejours-yoga-randonnee", to: "pages#sejours", as: :sejours_yoga_randonnee
+  get "/evjf-entreprises-yoga-randonnee", to: "pages#evjf", as: :evjf_entreprises
+  get "/cours-particuliers-yoga", to: "pages#cours_particuliers", as: :cours_particuliers
+  get "/yoga-pra-loup", to: "pages#pra_loup", as: :yoga_pra_loup
+  get "/pratiques-de-yoga", to: "pages#pratiques", as: :pratiques_yoga
   get "/sitemap.xml", to: "sitemaps#show", as: :sitemap, format: false, defaults: { format: "xml" }
   get "/sitemap.xml.gz", to: redirect("/sitemap.xml"), format: false
 

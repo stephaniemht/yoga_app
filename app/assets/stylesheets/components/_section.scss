@@ -336,6 +336,14 @@
   color: var(--color-accent);
 }
 
+/* Liens vers les pages thématiques, plus discrets */
+.footer-nav-secondary ul li a {
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0.5px;
+  opacity: 0.85;
+}
+
 /* --- Réseaux sociaux --- */
 .footer-social {
   display: flex;

@@ -1,0 +1,20 @@
+<section class="landing-contact">
+  <div class="randonnee-container">
+    <div class="randonnee-text-card landing-contact-card">
+      <h2>Parlons de votre projet</h2>
+      <p>
+        Jennifer Camp – <a href="tel:+33695218666">06&nbsp;95&nbsp;21&nbsp;86&nbsp;66</a> –
+        <a href="mailto:jennypraloup@gmail.com">jennypraloup@gmail.com</a>
+      </p>
+
+      <h3>À découvrir aussi</h3>
+      <ul class="landing-links">
+        <% landing_pages.reject { |_, path| current_page?(path) }.each do |label, path| %>
+          <li><%= link_to label, path %></li>
+        <% end %>
+        <li><%= link_to "Cours de yoga", courses_path %></li>
+        <li><%= link_to "Randonnée guidée", randonnee_path %></li>
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,85 @@
+<% content_for :title, "Yoga Vinyasa, Yin Yoga, Fit Yoga et Yoga Famille à Barcelonnette | Jennifer Camp" %>
+<% content_for :meta_description, "Les pratiques de yoga proposées par Jennifer Camp en vallée de l’Ubaye : Vinyasa dynamique, Yin yoga, Fit Yoga de renforcement et Yoga Famille, à Barcelonnette et Pra Loup." %>
+
+<%= render "landing_schema",
+      name: "Cours de yoga Vinyasa, Yin, Fit Yoga et Yoga Famille",
+      service_type: "Cours de yoga",
+      description: "Cours de yoga Vinyasa, Yin yoga, Fit Yoga et Yoga Famille à Barcelonnette, Pra Loup et en vallée de l’Ubaye." %>
+
+<%= render "landing_hero",
+      image: "diapo 3.jpg",
+      alt: "Cours de yoga en studio à Barcelonnette",
+      chip: "Les pratiques",
+      title: "Vinyasa, Yin, Fit Yoga, Yoga Famille",
+      intro: "Différentes pratiques pour trouver l’harmonie, en cohérence avec votre personnalité et vos besoins de l’instant." %>
+
+<section class="randonnee-intro">
+  <div class="randonnee-container landing-cards">
+    <div class="randonnee-text-card">
+      <h2>Yoga Vinyasa</h2>
+      <p>
+        Une pratique dynamique où le souffle guide chaque posture pour créer de l’espace,
+        de la mobilité et de l’équilibre. Les flows, ou enchaînements, varient pour renforcer
+        et relâcher le corps et construire votre stabilité. Accessible à tous les niveaux.
+      </p>
+    </div>
+
+    <div class="randonnee-text-card">
+      <h2>Yin Yoga</h2>
+      <p>
+        Ici, on ralentit. Les postures sont tenues longtemps, dans l’immobilité, pour agir sur
+        les tissus profonds, relâcher les tensions et gagner en souplesse. Une pratique douce
+        pour retrouver le calme et ressentir les sensations et les énergies.
+      </p>
+    </div>
+
+    <div class="randonnee-text-card">
+      <h2>Fit Yoga</h2>
+      <p>
+        Une séance de yoga active qui crée de la chaleur grâce à des postures ciblées sur
+        l’engagement musculaire. Un travail de renforcement profond pour un meilleur maintien
+        du corps et un esprit plus confiant, terminé par des assouplissements et une relaxation.
+      </p>
+    </div>
+
+    <div class="randonnee-text-card">
+      <h2>Yoga Famille</h2>
+      <p>
+        Des moments de partage entre parents et enfants autour de l’éveil des sens, de la
+        conscience corporelle et de la gestion des émotions, avec de nombreuses expériences
+        sensorielles amusantes.
+      </p>
+    </div>
+
+    <div class="randonnee-text-card">
+      <h2>Hatha et Ashtanga</h2>
+      <p>
+        Formée au Vinyasa puis au Yin Yoga, j’ai complété mon parcours par un training
+        d’Ashtanga et de Hatha Yoga en Inde. Cette diversité nourrit mon enseignement et me
+        permet de m’adapter à chacun, en cours collectif comme en
+        <%= link_to "cours particulier", cours_particuliers_path %>.
+      </p>
+    </div>
+
+    <div class="randonnee-text-card">
+      <h2>Les cours en ce moment</h2>
+      <% if @courses.any? %>
+        <ul class="landing-events">
+          <% @courses.each do |course| %>
+            <li>
+              <%= link_to course.title, course_path(course) %>
+              <span>
+                <%= course.location %>
+                <% if (slots = course_slots(course)).present? %> – <%= slots %><% end %>
+              </span>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p>Les prochains cours seront bientôt annoncés : contactez-moi pour en savoir plus.</p>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<%= render "landing_contact" %>

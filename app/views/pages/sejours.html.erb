@@ -1,0 +1,90 @@
+<% content_for :title, "Séjour et retraite yoga & randonnée en montagne, Alpes du Sud | Jennifer Camp" %>
+<% content_for :meta_description, "Séjours yoga et randonnée en Ubaye, dans le Queyras et entre Vercors et Dévoluy : yoga dynamique et Yin, marche en pleine nature et méditation avec Jennifer Camp, accompagnatrice en montagne." %>
+
+<%= render "landing_schema",
+      name: "Séjours et retraites yoga & randonnée en montagne",
+      service_type: "Séjour yoga et randonnée",
+      description: "Séjours de plusieurs jours associant randonnée, yoga et méditation dans les Alpes du Sud, encadrés par une accompagnatrice en montagne et professeure de yoga." %>
+
+<%= render "landing_hero",
+      image: "diapo 4.jpg",
+      alt: "Séance de yoga au bord d’un lac de montagne pendant un séjour rando yoga",
+      chip: "Séjours & retraites",
+      title: "Séjours yoga et randonnée en montagne",
+      intro: "Quelques jours pour se reconnecter à l’essentiel et laisser le superflu de côté : randonnée, yoga et nature dans les Alpes du Sud." %>
+
+<section class="randonnee-intro">
+  <div class="randonnee-container landing-cards">
+    <div class="randonnee-text-card">
+      <h2>Une retraite yoga au rythme de la montagne</h2>
+      <p>
+        Mes séjours rando et yoga réunissent une trilogie, la randonnée, le yoga et la nature,
+        source inépuisable d’harmonie. C’est une parenthèse hors du temps pour vous ressourcer
+        en profondeur, loin de l’agitation du quotidien.
+      </p>
+      <p>
+        Accompagnatrice en montagne depuis 15 ans et professeure de yoga multistyles,
+        je vous guide sur les sentiers comme sur le tapis, à votre rythme et à celui de la nature.
+      </p>
+    </div>
+
+    <div class="randonnee-text-card">
+      <h2>Le déroulement d’une journée</h2>
+      <ul class="landing-list">
+        <li><strong>Le matin</strong>, une séance de yoga dynamique (Yang) pour faire le plein d’énergie.</li>
+        <li><strong>Dans la journée</strong>, une randonnée d’environ 4 à 6 heures, avec 300 à 800 mètres de dénivelé selon le séjour, ponctuée de pauses yogiques.</li>
+        <li><strong>En chemin</strong>, des moments de marche en silence, des méditations en pleine conscience et des découvertes sur la flore, la faune, la géologie et les usages médicinaux des plantes.</li>
+        <li><strong>En fin de journée</strong>, une pratique relaxante et restaurative (Yin) pour relâcher les tensions et retrouver le calme.</li>
+      </ul>
+    </div>
+
+    <div class="randonnee-text-card">
+      <h2>Pour qui ?</h2>
+      <p>
+        Le niveau de marche est modéré : une pratique physique régulière est conseillée,
+        mais aucune performance sportive n’est attendue. Il s’agit surtout de ralentir et
+        de savourer l’instant présent.
+      </p>
+      <p>
+        Le yoga s’adapte à chacun grâce à de nombreuses variations, pour que vous puissiez
+        pratiquer à votre propre rythme. La seule condition est d’être en bonne santé générale.
+      </p>
+    </div>
+
+    <div class="randonnee-text-card">
+      <h2>Ubaye, Queyras, Vercors et Dévoluy</h2>
+      <p>
+        Selon les dates, les séjours ont lieu dans la vallée de l’Ubaye, sur les hauteurs de
+        Barcelonnette, à proximité du parc national du Mercantour ; dans le parc naturel régional
+        du Queyras, autour de Ceillac et de ses lacs d’altitude ; ou au carrefour du Haut Diois,
+        du Vercors et du Dévoluy, au sud de Grenoble.
+      </p>
+      <p>
+        L’hébergement se fait en gîte ou en chalet de montagne, en chambres partagées.
+        L’inscription se fait auprès de l’agence de voyage indiquée sur la fiche de chaque séjour.
+      </p>
+    </div>
+
+    <div class="randonnee-text-card">
+      <h2>Prochains séjours</h2>
+      <% if @hikes.any? %>
+        <ul class="landing-events">
+          <% @hikes.each do |hike| %>
+            <li>
+              <%= link_to hike.title, hike_path(hike) %>
+              <span>
+                <%= hike.location %> –
+                du <%= l(hike.date, format: "%d %B") %> au <%= l(hike.end_date, format: "%d %B %Y") %>
+                <% if hike.price.present? %> – <%= hike.price %> €<% end %>
+              </span>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p>Les prochaines dates seront annoncées prochainement : contactez-moi pour être tenu(e) informé(e).</p>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<%= render "landing_contact" %>

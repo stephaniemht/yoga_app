@@ -1,0 +1,12 @@
+<%# Bandeau des pages thématiques (même rendu que /randonnee) %>
+<section class="randonnee-hero">
+  <%= image_tag image, class: "randonnee-hero-image", alt: alt, fetchpriority: "high" %>
+  <div class="randonnee-hero-overlay"></div>
+
+  <div class="randonnee-hero-content">
+    <span class="randonnee-chip"><%= chip %></span>
+    <h1><%= title %></h1>
+    <p><%= intro %></p>
+    <%= link_to "Me contacter", root_path(anchor: "contact"), class: "btn", data: { turbo: false } %>
+  </div>
+</section>

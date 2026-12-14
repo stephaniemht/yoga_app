@@ -1,5 +1,5 @@
 class PagesController < ApplicationController
-  skip_before_action :authenticate_user!, only: [ :home, :randonnee ]
+  skip_before_action :authenticate_user!, only: [ :home, :randonnee, :sejours, :evjf, :cours_particuliers, :pra_loup, :pratiques ]
 
   def home
     # 🌿 Cours de yoga ponctuels (non récurrents) à venir : on en prend 2
@@ -27,5 +27,29 @@ class PagesController < ApplicationController
   end
 
   def randonnee
+  end
+
+  def sejours
+    @hikes = Hike.where("date >= ?", Date.current).order(:date, :time)
+  end
+
+  def evjf
+  end
+
+  def cours_particuliers
+  end
+
+  def pra_loup
+    @courses = visible_courses.where("location ILIKE ?", "%pra loup%")
+  end
+
+  def pratiques
+    @courses = visible_courses
+  end
+
+  private
+
+  def visible_courses
+    Course.where(suspended: [false, nil]).includes(:course_schedules).order(:title)
   end
 end

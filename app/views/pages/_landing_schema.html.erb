@@ -1,0 +1,27 @@
+<% content_for :head do %>
+  <script type="application/ld+json">
+    <%= raw json_escape({
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": name,
+      "serviceType": service_type,
+      "description": description,
+      "url": "https://luniversdessens.com#{request.path}",
+      "areaServed": ["Barcelonnette", "Pra Loup", "Vallée de l’Ubaye", "Alpes-de-Haute-Provence"],
+      "provider": {
+        "@type": "LocalBusiness",
+        "@id": "https://luniversdessens.com/#business",
+        "name": "L’Univers des Sens",
+        "url": "https://luniversdessens.com/",
+        "telephone": "+33695218666",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Barcelonnette",
+          "postalCode": "04400",
+          "addressRegion": "Alpes-de-Haute-Provence",
+          "addressCountry": "FR"
+        }
+      }
+    }.to_json) %>
+  </script>
+<% end %>

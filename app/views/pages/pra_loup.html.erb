@@ -1,0 +1,66 @@
+<% content_for :title, "Yoga à Pra Loup : cours pour vacanciers et saisonniers | Jennifer Camp" %>
+<% content_for :meta_description, "Cours de yoga à Pra Loup avec Jennifer Camp, professeure de yoga et accompagnatrice en montagne : yoga Vinyasa pour vacanciers et saisonniers, randonnées guidées et rando yoga en Ubaye." %>
+
+<%= render "landing_schema",
+      name: "Cours de yoga à Pra Loup",
+      service_type: "Cours de yoga",
+      description: "Cours de yoga Vinyasa à Pra Loup pour vacanciers et saisonniers, et randonnées guidées autour de Pra Loup et Barcelonnette." %>
+
+<%= render "landing_hero",
+      image: "diapo 1.jpg",
+      alt: "Méditation face aux montagnes de la vallée de l’Ubaye, près de Pra Loup",
+      chip: "Pra Loup",
+      title: "Yoga à Pra Loup",
+      intro: "Que vous soyez en vacances ou saisonnier, s’offrir un temps pour soi est toujours bon pour le corps et le cœur." %>
+
+<section class="randonnee-intro">
+  <div class="randonnee-container landing-cards">
+    <div class="randonnee-text-card">
+      <h2>Les cours de yoga à Pra Loup</h2>
+      <% if @courses.any? %>
+        <ul class="landing-events">
+          <% @courses.each do |course| %>
+            <li>
+              <%= link_to course.title, course_path(course) %>
+              <span>
+                <%= course.location %>
+                <% if (slots = course_slots(course)).present? %> – <%= slots %><% end %>
+              </span>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p>
+          Les cours à Pra Loup sont proposés selon la saison : retrouvez tous les
+          <%= link_to "cours de yoga en Ubaye", courses_path %> ou contactez-moi.
+        </p>
+      <% end %>
+    </div>
+
+    <div class="randonnee-text-card">
+      <h2>Le Vinyasa à la montagne</h2>
+      <p>
+        Le Vinyasa est une pratique en mouvement où le souffle guide chaque posture pour créer
+        de l’espace dans le corps et l’esprit. Les enchaînements varient pour renforcer puis
+        relâcher le corps, et ainsi retrouver harmonie, équilibre et calme.
+      </p>
+      <p>
+        Un bon complément à vos journées de ski ou de randonnée, pour prendre soin de votre
+        corps pendant votre séjour ou votre saison à Pra Loup.
+      </p>
+    </div>
+
+    <div class="randonnee-text-card">
+      <h2>Autour de Pra Loup et de Barcelonnette</h2>
+      <p>
+        Pra Loup est à quelques minutes de Barcelonnette, où j’enseigne également au
+        studio Mouv’&amp;Fit. Accompagnatrice en montagne et monitrice de ski, je propose aussi des
+        <%= link_to "randonnées guidées", randonnee_path %> et des
+        <%= link_to "randonnées yoga", hikes_path %> dans la vallée de l’Ubaye,
+        pour découvrir la montagne autrement.
+      </p>
+    </div>
+  </div>
+</section>
+
+<%= render "landing_contact" %>

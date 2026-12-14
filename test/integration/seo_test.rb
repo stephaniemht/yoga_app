@@ -24,6 +24,30 @@ class SeoTest < ActionDispatch::IntegrationTest
     assert_not locs.any? { |loc| loc.include?("/courses/#{@suspended.id}") }
   end
 
+  test "les pages thématiques sont publiques, décrites pour Google et dans le sitemap" do
+    get "/sitemap.xml"
+    locs = Nokogiri::XML(response.body).remove_namespaces!.xpath("//loc").map(&:text)
+
+    %w[/sejours-yoga-randonnee /evjf-entreprises-yoga-randonnee /cours-particuliers-yoga /yoga-pra-loup /pratiques-de-yoga].each do |path|
+      get path
+
+      assert_response :success, path
+      assert_select "h1", 1
+      assert_select "script[type='application/ld+json']", /"@type":"Service"/
+      assert_select "footer a[href=?]", path
+      assert_includes locs, "https://luniversdessens.com#{path}"
+    end
+  end
+
+  test "les pages thématiques listent les cours et séjours à venir" do
+    get "/yoga-pra-loup"
+    assert_select ".landing-events a[href=?]", "/courses/#{@course.id}-yoga-vinyasa-pra-loup"
+    assert_select ".landing-events a", text: "Cours suspendu", count: 0
+
+    get "/sejours-yoga-randonnee"
+    assert_select ".landing-events a[href=?]", "/hikes/#{@hike.id}-sejour-rando-yoga"
+  end
+
   test "l'ancienne adresse du sitemap renvoie vers la nouvelle" do
     get "/sitemap.xml.gz"
 

@@ -82,6 +82,14 @@
           </ul>
         </nav>
 
+        <nav class="footer-nav footer-nav-secondary" aria-label="Yoga et randonnée en Ubaye">
+          <ul>
+            <% landing_pages.each do |label, path| %>
+              <li><%= link_to label, path %></li>
+            <% end %>
+          </ul>
+        </nav>
+
         <div class="footer-social">
           <a href="https://www.facebook.com/randoubaye?locale=fr_FR" target="_blank"><i class="fab fa-facebook-f"></i></a>
           <a href="https://www.instagram.com/univers_des_sens/" target="_blank"><i class="fab fa-instagram"></i></a>
