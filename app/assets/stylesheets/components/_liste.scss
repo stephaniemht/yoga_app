@@ -24,9 +24,9 @@
 }
 
 .liste-contenu {
-  max-width: 1180px;
+  width: calc(100% - 40px);
+  max-width: 1160px;
   margin: -64px auto 0;
-  padding: 0 20px;
   position: relative;
   z-index: 2;
 }
@@ -93,7 +93,7 @@
 @media (max-width: 768px) {
   .liste-banniere { height: 280px; }
   .liste-banniere h1 { bottom: 80px; }
-  .liste-contenu { margin-top: -48px; padding: 0 14px; }
+  .liste-contenu { width: calc(100% - 28px); margin-top: -48px; }
   .liste-cartes { grid-template-columns: 1fr; }
   .liste-texte { margin-top: 40px; padding: 24px 22px; }
 }
