@@ -134,7 +134,7 @@
 }
 .acc-planning a:hover { color: inherit; }
 .acc-planning a:hover .acc-titre { text-decoration: underline; text-underline-offset: 4px; }
-.acc-planning a:hover .acc-bouton-trait { background: var(--color-text-main); color: var(--color-bg-page); }
+.acc-planning a:hover .acc-bouton-ligne { background: var(--color-text-main); color: var(--color-bg-page); }
 .acc-quand { font-family: var(--font-title); line-height: 1.25; }
 .acc-jour { display: inline-block; white-space: nowrap; font-weight: 600; padding: 3px 14px; border-radius: 999px; margin-bottom: 6px; background: var(--color-primary); }
 .acc-jour-2, .acc-jour-5 { background: var(--color-accent); }

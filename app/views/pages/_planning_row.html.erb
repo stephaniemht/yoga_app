@@ -18,6 +18,6 @@
       </span>
     </span>
     <span class="acc-prix"><% if course.price.present? %><%= number_with_precision(course.price, precision: 2, separator: ",", delimiter: " ", strip_insignificant_zeros: true) %> €<% end %></span>
-    <span class="acc-bouton acc-bouton-trait acc-bouton-ligne">Plus d'informations</span>
+    <span class="acc-bouton acc-bouton-plein acc-bouton-ligne">Plus d'informations</span>
   <% end %>
 </li>
