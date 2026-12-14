@@ -91,6 +91,12 @@ module HomeHelper
     "du #{l(hike.date, format: start_format)} au #{l(hike.end_date, format: '%-d %B %Y')}"
   end
 
+  # "1 journée" / "4 jours"
+  def stay_length(hike)
+    days = (hike.end_date.to_date - hike.date.to_date).to_i + 1
+    days > 1 ? "#{days} jours" : "1 journée"
+  end
+
   private
 
   def day_name(weekday)

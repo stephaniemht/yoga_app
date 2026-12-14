@@ -40,71 +40,6 @@
   );
 }
 
-/* --- Contenu principal : bloc sous la bannière --- */
-.hike-show .hike-content {
-  max-width: 900px;
-  margin: 32px auto 0 !important; /* >>> FORCÉ sous la bannière <<< */
-  padding: 0 20px 0;
-  position: relative;
-  z-index: 2;
-}
-
-/* Carte principale */
-.hike-show .hike-info-container {
-  background: #ffffff;
-  border-radius: 18px;
-  padding: 26px 22px 24px;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  align-items: stretch;
-}
-
-/* Titre */
-.hike-show .hike-title {
-  font-family: var(--font-title);
-  font-size: 1.9rem;
-  font-weight: 500;
-  text-transform: none;
-  margin-bottom: 10px;
-  display: inline-block;
-  color: var(--color-text-main);
-  position: relative;
-}
-
-.hike-show .hike-title::after {
-  content: "";
-  position: absolute;
-  bottom: -8px;
-  left: 0;
-  width: 80px;
-  height: 3px;
-  background: var(--color-primary);
-  border-radius: 2px;
-}
-
-/* Détails : date, lieu, tarif, etc. */
-.hike-show .hike-details {
-  background: rgba(248, 244, 255, 0.9);
-  padding: 18px 18px;
-  border-radius: 14px;
-  width: 100%;
-  text-align: left;
-  line-height: 1.6;
-  font-family: var(--font-text);
-}
-
-.hike-show .hike-details p {
-  font-size: 0.98rem;
-  margin: 4px 0;
-  color: var(--color-text-main);
-}
-
-.hike-show .hike-details p strong {
-  font-weight: 600;
-}
-
 /* Préserve les espaces multiples dans la description de randonnée */
 .hike-show .hike-description {
   white-space: pre-wrap;
@@ -141,27 +76,6 @@
   transform: translateY(-1px);
 }
 
-/* Bouton retour */
-.hike-show .hike-back-button {
-  display: inline-block;
-  margin-top: 24px;
-  padding: 10px 20px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  text-decoration: none;
-  background: var(--color-primary);
-  color: #fff;
-  border-radius: 999px;
-  font-family: var(--font-title);
-  transition: background 0.3s ease-in-out, transform 0.2s ease;
-}
-
-.hike-show .hike-back-button:hover {
-  background: var(--color-accent);
-  color: #fff;
-  transform: translateY(-2px);
-}
-
 /* --- Responsive --- */
 @media (max-width: 768px) {
 
@@ -170,34 +84,16 @@
     height: 280px;
   }
 
-  .hike-show .hike-content {
-    margin: 24px auto 0 !important;
-    padding: 0 16px;
-  }
-
-  .hike-show .hike-info-container {
-    padding: 22px 18px 20px;
-  }
-
-  .hike-show .hike-title {
-    font-size: 1.6rem;
-  }
-
   .course-show .admin-actions,
   .hike-show .admin-actions {
     justify-content: flex-start;
     flex-direction: column;
     align-items: flex-start;
   }
-
-  .hike-show .hike-back-button {
-    font-size: 0.85rem;
-    padding: 9px 16px;
-  }
 }
 
-/* --- Fiche d'un cours de yoga --- */
-.cours-fiche {
+/* --- Fiche d'un cours ou d'une randonnée --- */
+.fiche {
   max-width: 820px;
   margin: -72px auto 0;
   padding: 16px;
@@ -207,140 +103,117 @@
   border-radius: 40px;
   box-shadow: 0 24px 60px rgba(46, 42, 59, 0.1);
 }
-.cours-fiche-photo {
+.fiche-photo {
   max-width: 1180px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   gap: 8px;
 }
-.cours-photo { margin: 0; }
-.cours-photo img {
+.fiche-visuel {
+  margin: 0;
+  position: sticky;
+  top: 112px;
+  align-self: start;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--color-lavande-pale);
+}
+.fiche-visuel img {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 460px;
   object-fit: cover;
-  border-radius: 28px;
 }
-.cours-texte { padding: 28px 36px 32px; }
-.cours-retour {
+.fiche-piste { display: flex; height: 100%; transition: transform 0.45s ease; }
+.fiche-piste img { flex: 0 0 100%; }
+.fiche-fleches {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  font: 500 0.9rem var(--font-title);
+  color: var(--color-text-main);
+}
+.fiche-fleches span { min-width: 44px; text-align: center; }
+.fiche-fleches button {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: var(--color-primary);
+  color: var(--color-text-main);
+  transition: background-color 0.2s, color 0.2s;
+}
+.fiche-fleches button:hover { background: var(--color-lavande-fonce); color: #fff; }
+.fiche-texte { padding: 28px 36px 32px; }
+.fiche-retour {
   display: inline-block;
   margin-bottom: 18px;
   font: 500 0.92rem var(--font-title);
   color: var(--color-brume);
   text-decoration: none;
 }
-.cours-retour:hover { color: var(--color-lavande-fonce); }
-.cours-titre {
+.fiche-retour:hover { color: var(--color-lavande-fonce); }
+.fiche-titre {
   font: 500 2.3rem/1.15 var(--font-title);
   text-transform: none;
   margin: 0 0 28px;
   color: var(--color-text-main);
 }
-.cours-infos {
+.fiche-infos {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   margin: 0 0 28px;
 }
-.cours-infos > div {
+.fiche-infos > div {
   background: var(--color-lavande-pale);
   border-radius: 18px;
   padding: 14px 18px;
 }
-.cours-infos > div:nth-child(2) { background: var(--color-abricot-pale); }
-.cours-infos > div:nth-child(3) { background: #FFE8EE; }
-.cours-infos > div:nth-child(4) { background: #E4F0E6; }
-.cours-infos dt {
+.fiche-infos > div:nth-child(2) { background: var(--color-abricot-pale); }
+.fiche-infos > div:nth-child(3) { background: #FFE8EE; }
+.fiche-infos > div:nth-child(4) { background: #E4F0E6; }
+.fiche-infos dt {
   font: 400 0.85rem var(--font-text);
   color: var(--color-brume);
   margin-bottom: 4px;
 }
-.cours-infos dd {
+.fiche-infos dd {
   font: 500 1.02rem/1.35 var(--font-title);
   color: var(--color-text-main);
   margin: 0;
 }
-.cours-infos dd + dd { margin-top: 2px; }
-.cours-description p {
+.fiche-infos dd + dd { margin-top: 2px; }
+.fiche-description {
   font-size: 1.04rem;
   line-height: 1.75;
   color: #4A4458;
-  margin: 0 0 12px;
   max-width: 62ch;
 }
-.cours-actions {
+.fiche-description p { margin: 0 0 12px; }
+.fiche-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 26px;
 }
-.course-show .cours-texte .admin-actions { justify-content: flex-start; margin-top: 22px; }
+.fiche-texte .admin-actions { justify-content: flex-start; margin-top: 22px; }
 
 @media (max-width: 900px) {
-  .cours-fiche { margin: -48px 14px 0; padding: 10px; border-radius: 30px; }
-  .cours-fiche-photo { grid-template-columns: 1fr; }
-  .cours-photo img { min-height: 0; height: auto; max-height: 420px; border-radius: 22px; }
-  .cours-texte { padding: 20px 14px 22px; }
-  .cours-titre { font-size: 1.8rem; margin-bottom: 20px; }
-  .cours-infos > div:nth-child(-n+2) { grid-column: 1 / -1; }
-  .cours-actions .acc-bouton { flex: 1 1 100%; }
-}
-
-/* --- Carrousel photos randonnée --- */
-.hike-carousel {
-  width: 100%;
-}
-
-.hike-carousel-window {
-  width: 100%;
-  overflow: hidden;
-  border-radius: 18px;
-  border: 5px solid var(--color-primary);
-  background: #000;
-}
-
-.hike-carousel-track {
-  display: flex;
-  transition: transform 0.6s ease;
-}
-
-.hike-carousel-image {
-  flex: 0 0 100%;
-  width: 100%;
-  height: 430px;
-  object-fit: cover;
-  display: block;
-}
-
-/* Contrôles */
-.hike-carousel-controls {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 12px;
-}
-
-.hike-carousel-arrow {
-  border: none;
-  background: var(--color-primary);
-  color: white;
-  border-radius: 999px;
-  padding: 6px 14px;
-  cursor: pointer;
-  font-size: 0.9rem;
-  font-family: var(--font-title);
-  transition: background 0.2s ease, transform 0.15s ease;
-}
-
-.hike-carousel-arrow:hover {
-  background: var(--color-accent);
-  transform: translateY(-1px);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .hike-carousel-image {
-    height: 300px;
-  }
+  .fiche { margin: -48px 14px 0; padding: 10px; border-radius: 30px; }
+  .fiche-photo { grid-template-columns: 1fr; }
+  .fiche-visuel { position: relative; top: 0; aspect-ratio: 4 / 3; border-radius: 22px; }
+  .fiche-texte { padding: 20px 14px 22px; }
+  .fiche-titre { font-size: 1.8rem; margin-bottom: 20px; }
+  .fiche-infos > div:nth-child(-n+2) { grid-column: 1 / -1; }
+  .fiche-actions .acc-bouton { flex: 1 1 100%; }
 }

@@ -46,67 +46,65 @@
 
 
 <div class="hike-show">
-  <!-- Image en pleine largeur -->
   <div class="hike-banner">
-    <%= image_tag "paysage.jpg",
-      class: "hike-banner-image",
-      alt: "Randonnée yoga en Ubaye – #{@hike.title}" %>
+    <%= image_tag "paysage.jpg", class: "hike-banner-image", alt: "" %>
   </div>
 
-  <!-- Contenu principal -->
-  <div class="hike-content">
-    <h1 class="hike-title"><%= @hike.title %></h1>
+  <% photos = [] %>
+  <% photos << [@hike.photo, :card] if @hike.photo.attached? %>
+  <% @hike.carousel_photos.each { |photo| photos << [photo, :large] } %>
 
-    <div class="hike-info-container">
-
-      <%# ✅ CARROUSEL PHOTOS (si présentes) %>
-      <% if @hike.carousel_photos.attached? && @hike.carousel_photos.any? %>
-        <div class="hike-carousel" data-carousel>
-          <div class="hike-carousel-window">
-            <div class="hike-carousel-track" data-track>
-              <% @hike.carousel_photos.each_with_index do |photo, index| %>
-                <%= attachment_image_tag photo, :large, class: "hike-carousel-image", alt: "#{@hike.title} - photo #{index + 1}" %>
-              <% end %>
-            </div>
-          </div>
-
-          <%# flèches (si + d’une photo) %>
-          <% if @hike.carousel_photos.size > 1 %>
-            <div class="hike-carousel-controls">
-              <button type="button" class="hike-carousel-arrow" data-prev>←</button>
-              <button type="button" class="hike-carousel-arrow" data-next>→</button>
-            </div>
+  <div class="fiche<%= " fiche-photo" if photos.any? %>">
+    <% if photos.any? %>
+      <figure class="fiche-visuel" data-controller="carousel">
+        <div class="fiche-piste" data-carousel-target="track">
+          <% photos.each_with_index do |(photo, variant), index| %>
+            <%= attachment_image_tag photo, variant, class: "carousel-image",
+                  alt: index.zero? ? @hike.title : "#{@hike.title} - photo #{index + 1}" %>
           <% end %>
         </div>
-      <% end %>
-
-      <div class="hike-details">
-        <div class="hike-description">
-        <h2 class="sr-only">Description de la randonnée yoga</h2>
-        <%= simple_format(@hike.description) %>
-      </div>
-
-        <hr>
-
-        <p>
-          <strong>Lieu :</strong>
-          <%= @hike.location.presence || "Vallée de l’Ubaye – Barcelonnette & Pra Loup" %>
-        </p>
-
-        <% if @hike.date.present? && @hike.time.present? %>
-          <% datetime = DateTime.new(@hike.date.year, @hike.date.month, @hike.date.day, @hike.time.hour, @hike.time.min) %>
-          <p><strong>Départ :</strong> <%= l(datetime, format: :long) %></p>
-        <% else %>
-          <p><strong>Départ :</strong> <%= l(@hike.date, format: "%A %d %B %Y") %></p>
+        <% if photos.size > 1 %>
+          <div class="fiche-fleches">
+            <button type="button" data-action="click->carousel#previous" aria-label="Photo précédente">←</button>
+            <span data-carousel-target="counter"></span>
+            <button type="button" data-action="click->carousel#next" aria-label="Photo suivante">→</button>
+          </div>
         <% end %>
+      </figure>
+    <% end %>
 
-        <% if @hike.end_date.present? %>
-          <p><strong>Retour :</strong> <%= l(@hike.end_date, format: "%A %d %B %Y") %></p>
-        <% end %>
+    <div class="fiche-texte">
+      <%= link_to "← Toutes les randonnées", hikes_path, class: "fiche-retour" %>
 
-        <% if @hike.price.present? %>
-          <p><strong>Tarif :</strong> <%= @hike.price %> €</p>
-        <% end %>
+      <h1 class="fiche-titre"><%= @hike.title %></h1>
+
+      <dl class="fiche-infos">
+        <div>
+          <dt>Dates</dt>
+          <dd><%= stay_dates(@hike).upcase_first %></dd>
+          <% if @hike.time.present? %>
+            <dd>Départ à <%= short_time(@hike.time) %></dd>
+          <% end %>
+        </div>
+        <div>
+          <dt>Lieu</dt>
+          <dd><%= @hike.location %></dd>
+        </div>
+        <div>
+          <dt>Durée</dt>
+          <dd><%= stay_length(@hike) %></dd>
+        </div>
+        <div>
+          <dt>Tarif</dt>
+          <dd><%= @hike.price %> €</dd>
+        </div>
+      </dl>
+
+      <div class="fiche-description hike-description"><%= @hike.description %></div>
+
+      <div class="fiche-actions">
+        <a class="acc-bouton acc-bouton-plein" href="tel:+33695218666">Appeler pour réserver</a>
+        <a class="acc-bouton acc-bouton-trait" href="mailto:jennypraloup@gmail.com">Envoyer un email</a>
       </div>
 
       <% if user_signed_in? && current_user.admin? %>
@@ -119,41 +117,5 @@
         </div>
       <% end %>
     </div>
-
-    <a href="<%= hikes_path %>" class="hike-back-button">← Retour aux randonnées</a>
   </div>
 </div>
-
-<script>
-  (function() {
-    const root = document.querySelector("[data-carousel]");
-    if (!root) return;
-
-    const track = root.querySelector("[data-track]");
-    const slides = root.querySelectorAll(".hike-carousel-image");
-    const prevBtn = root.querySelector("[data-prev]");
-    const nextBtn = root.querySelector("[data-next]");
-
-    let index = 0;
-
-    function update() {
-      track.style.transform = `translateX(-${index * 100}%)`;
-    }
-
-    if (prevBtn) {
-      prevBtn.addEventListener("click", () => {
-        index = (index - 1 + slides.length) % slides.length;
-        update();
-      });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener("click", () => {
-        index = (index + 1) % slides.length;
-        update();
-      });
-    }
-
-    update();
-  })();
-</script>

@@ -15,14 +15,14 @@ class CoursePageTest < ActionDispatch::IntegrationTest
   test "la fiche du cours résume horaires, lieu, durée et tarif et propose de réserver" do
     get course_path(@course)
 
-    assert_select "h1.cours-titre", "FIT YOGA"
-    assert_select ".cours-infos dd", "Tous les mardis à 8h"
-    assert_select ".cours-infos dd", "Studio Mouv'&Fit à Barcelonnette"
-    assert_select ".cours-infos dd", "1h"
-    assert_select ".cours-infos dd", "15 €"
-    assert_select ".cours-description", /Un cours tonique/
+    assert_select "h1.fiche-titre", "FIT YOGA"
+    assert_select ".fiche-infos dd", "Tous les mardis à 8h"
+    assert_select ".fiche-infos dd", "Studio Mouv'&Fit à Barcelonnette"
+    assert_select ".fiche-infos dd", "1h"
+    assert_select ".fiche-infos dd", "15 €"
+    assert_select ".fiche-description", /Un cours tonique/
     assert_select "a[href='tel:+33695218666']", "Appeler pour réserver"
-    assert_select "a.cours-retour[href=?]", courses_path
+    assert_select "a.fiche-retour[href=?]", courses_path
     assert_select ".admin-actions", 0
   end
 

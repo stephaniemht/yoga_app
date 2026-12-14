@@ -57,17 +57,17 @@
     <% end %>
   </div>
 
-  <div class="cours-fiche<%= " cours-fiche-photo" if @course.photo&.attached? %>">
+  <div class="fiche<%= " fiche-photo" if @course.photo&.attached? %>">
     <% if @course.photo&.attached? %>
-      <figure class="cours-photo">
+      <figure class="fiche-visuel">
         <%= attachment_image_tag @course.photo, :card, alt: @course.title %>
       </figure>
     <% end %>
 
-    <div class="cours-texte">
-      <%= link_to "← Tous les cours de yoga", courses_path, class: "cours-retour" %>
+    <div class="fiche-texte">
+      <%= link_to "← Tous les cours de yoga", courses_path, class: "fiche-retour" %>
 
-      <h1 class="cours-titre"><%= @course.title %></h1>
+      <h1 class="fiche-titre"><%= @course.title %></h1>
 
       <%# Badge "Suspendu" visible uniquement pour l'admin %>
       <% if user_signed_in? && current_user.admin? && @course.suspended? %>
@@ -75,7 +75,7 @@
       <% end %>
 
       <% schedules = @course.recurring? ? @course.course_schedules.where.not(weekday: nil, time: nil).order(:weekday, :time) : [] %>
-      <dl class="cours-infos">
+      <dl class="fiche-infos">
         <% if schedules.any? || @course.start_time.present? %>
           <div>
             <dt>Horaires</dt>
@@ -108,12 +108,12 @@
       </dl>
 
       <% if @course.description.present? %>
-        <div class="cours-description">
+        <div class="fiche-description">
           <%= simple_format(@course.description) %>
         </div>
       <% end %>
 
-      <div class="cours-actions">
+      <div class="fiche-actions">
         <a class="acc-bouton acc-bouton-plein" href="tel:+33695218666">Appeler pour réserver</a>
         <a class="acc-bouton acc-bouton-trait" href="mailto:jennypraloup@gmail.com">Envoyer un email</a>
       </div>
