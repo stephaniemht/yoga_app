@@ -1,5 +1,5 @@
 class PagesController < ApplicationController
-  skip_before_action :authenticate_user!, only: [ :home, :randonnee, :sejours, :evjf, :cours_particuliers, :pra_loup, :pratiques ]
+  skip_before_action :authenticate_user!, only: [ :home, :randonnee, :sejours, :evjf, :cours_particuliers, :pra_loup, :pratiques, :privacy_policy, :legal_mentions ]
 
   def home
     # 🌿 Cours de yoga ponctuels (non récurrents) à venir : on en prend 2
