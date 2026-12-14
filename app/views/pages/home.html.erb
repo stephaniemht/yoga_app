@@ -204,7 +204,7 @@
         <div>
           <h3>Séjours rando &amp; yoga</h3>
           <% if @upcoming_hikes.any? %>
-            <div class="acc-sejours">
+            <div class="acc-sejours acc-sejours-<%= @upcoming_hikes.size %>">
               <% @upcoming_hikes.each_with_index do |hike, index| %>
                 <%= link_to hike_path(hike), class: "acc-sejour#{' acc-sejour-vedette' if index.zero?}" do %>
                   <% if hike.photo.attached? %>

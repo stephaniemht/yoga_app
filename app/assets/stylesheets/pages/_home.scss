@@ -123,13 +123,13 @@
 
 /* --- Prochains événements --- */
 .acc-evenements { background: linear-gradient(180deg, var(--color-lavande-pale), #F7F2FF); border-radius: 48px 48px 0 0; }
-.acc-evenements-grille { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: start; }
+.acc-evenements-grille { display: grid; gap: 64px; }
 .accueil .acc-evenements h3 { font-size: 1.3rem; margin-bottom: 18px; }
 .accueil .acc-evenements .acc-sous-titre { margin-top: 32px; }
 .acc-planning { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(46, 42, 59, 0.12); }
 .acc-planning li { border-bottom: 1px solid rgba(46, 42, 59, 0.12); }
 .acc-planning a {
-  display: grid; grid-template-columns: 130px 1fr auto; gap: 18px; align-items: center;
+  display: grid; grid-template-columns: 170px 1fr auto; gap: 18px; align-items: center;
   padding: 18px 4px; text-decoration: none; color: inherit;
 }
 .acc-planning a:hover { background: rgba(255, 255, 255, 0.6); color: inherit; }
@@ -145,7 +145,15 @@
 .acc-prix { font-family: var(--font-title); font-weight: 500; }
 .acc-note { color: var(--color-brume); font-size: 0.95rem; margin-top: 16px; }
 
-.acc-sejours { display: grid; gap: 18px; }
+.acc-sejours { display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px; }
+.acc-sejours-1 { grid-template-columns: minmax(0, 720px); }
+.acc-sejours-3 .acc-sejour-vedette { grid-row: span 2; }
+.acc-sejour:not(.acc-sejour-vedette) {
+  grid-template-columns: 42% 1fr; align-items: stretch;
+  background: #fff; padding: 12px 20px 12px 12px; border-radius: calc(var(--acc-r-bloc) + 12px);
+}
+.acc-sejour:not(.acc-sejour-vedette) img { height: 100%; aspect-ratio: auto; min-height: 150px; }
+.acc-sejour:not(.acc-sejour-vedette) > div { align-self: center; }
 .acc-sejour { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items: center; text-decoration: none; color: inherit; }
 .acc-sejour:hover { color: inherit; }
 .acc-sejour img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--acc-r-bloc); }
@@ -153,7 +161,7 @@
 .acc-sejour:hover h4 { text-decoration: underline; text-underline-offset: 4px; }
 .acc-infos { color: var(--color-brume); font-size: 0.95rem; margin: 0; }
 .acc-prix-sejour { display: inline-block; margin-top: 6px; padding: 1px 12px; border-radius: 999px; background: var(--color-accent); color: var(--color-text-main); font-weight: 700; }
-.acc-sejour-vedette { grid-template-columns: 1fr; background: #fff; padding: 12px 12px 20px; border-radius: calc(var(--acc-r-photo) + 12px); }
+.acc-sejour-vedette { grid-column: 1; grid-template-columns: 1fr; background: #fff; padding: 12px 12px 20px; border-radius: calc(var(--acc-r-photo) + 12px); }
 .acc-sejour-vedette > div { padding: 0 8px; }
 .acc-sejour-vedette img { aspect-ratio: 16 / 9; border-radius: var(--acc-r-photo); }
 .accueil .acc-sejour-vedette h4 { font-size: 1.35rem; }
@@ -249,7 +257,10 @@
   .acc-planning .acc-prix { grid-column: 2; color: var(--color-lavande-fonce); }
   .acc-quoi img { display: none; }
   .acc-ou { display: block; }
-  .acc-sejour { grid-template-columns: 110px 1fr; }
+  .acc-sejours { grid-template-columns: 1fr; }
+  .acc-sejours-3 .acc-sejour-vedette { grid-row: auto; }
+  .acc-sejour:not(.acc-sejour-vedette) { grid-template-columns: 110px 1fr; align-items: center; }
+  .acc-sejour:not(.acc-sejour-vedette) img { height: auto; min-height: 0; aspect-ratio: 1; }
   .acc-jennifer-photo { max-width: 340px; }
   .acc-pratiques { grid-template-columns: 1fr; }
   .acc-mosaique { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 150px 150px; }
