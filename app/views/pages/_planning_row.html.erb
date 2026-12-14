@@ -1,7 +1,16 @@
 <li>
   <%= link_to course_path(course) do %>
     <span class="acc-quand">
-      <span class="acc-jour acc-jour-<%= jour %>"><%= quand %></span>
+      <% if local_assigns[:jours] %>
+        <span class="acc-semaine" aria-hidden="true">
+          <% 1.upto(7) do |day| %>
+            <span<%= ' class="actif"'.html_safe if jours.include?(day) %>><%= ApplicationHelper::WEEKDAYS[day][0] %></span>
+          <% end %>
+        </span>
+        <span class="acc-phrase"><%= quand %></span>
+      <% else %>
+        <span class="acc-jour acc-jour-<%= jour %>"><%= quand %></span>
+      <% end %>
       <% if course.duration.present? %>
         <span class="acc-heure">Durée du cours : <%= course.duration.downcase %></span>
       <% end %>

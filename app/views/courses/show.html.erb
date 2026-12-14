@@ -79,8 +79,8 @@
         <% if schedules.any? || @course.start_time.present? %>
           <div>
             <dt>Horaires</dt>
-            <% schedules.each do |cs| %>
-              <dd><%= weekly_phrase(cs.weekday, cs.time) %></dd>
+            <% if schedules.any? %>
+              <dd><%= schedule_phrase(schedules) %></dd>
             <% end %>
             <% if @course.start_time.present? %>
               <dd><%= l(@course.start_time.to_date, format: "%A %-d %B %Y").capitalize %> à <%= short_time(@course.start_time) %></dd>

@@ -136,13 +136,13 @@
 
       <div class="acc-evenements-grille">
         <div>
-          <% slots = weekly_slots(@recurring_courses) %>
-          <% if slots.any? %>
+          <% rows = weekly_courses(@recurring_courses) %>
+          <% if rows.any? %>
             <h3>Chaque semaine</h3>
             <ul class="acc-planning">
-              <% slots.each do |slot| %>
-                <%= render "planning_row", course: slot[:course], jour: slot[:weekday],
-                                           quand: weekly_phrase(slot[:weekday], slot[:time]) %>
+              <% rows.each do |row| %>
+                <%= render "planning_row", course: row[:course], jours: row[:schedules].map(&:weekday),
+                                           quand: schedule_phrase(row[:schedules]) %>
               <% end %>
             </ul>
           <% end %>

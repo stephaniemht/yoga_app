@@ -27,10 +27,12 @@ class HomeTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select ".acc-planning a[href=?]", course_path(@course) do
-      assert_select ".acc-jour", "Tous les mardis à 8h"
+      assert_select ".acc-phrase", "Tous les mardis à 8h"
+      assert_select ".acc-semaine .actif", 1
       assert_select ".acc-heure", "Durée du cours : 1h"
       assert_select ".acc-bouton", "Plus d'informations"
     end
+    assert_select ".acc-planning li", 1
     assert_select ".acc-sejour", 3
     assert_select ".acc-sejour-vedette[href=?]", hike_path(@hikes.first)
     assert_select "a[href=?]", courses_path, text: "Voir tous les cours de yoga"
@@ -42,6 +44,15 @@ class HomeTest < ActionDispatch::IntegrationTest
     assert_select ".acc-devise", "Mon Mantra : Respire"
     assert_select "#evenements"
     assert_select ".acc-admin", 0
+  end
+
+  test "un cours plusieurs fois par semaine n'occupe qu'une ligne du planning" do
+    @course.course_schedules.create!(weekday: 4, time: "08:00")
+    get root_path
+
+    assert_select ".acc-planning li", 1
+    assert_select ".acc-phrase", "Tous les mardis et jeudis à 8h"
+    assert_select ".acc-semaine .actif", 2
   end
 
   test "l'admin retrouve ses boutons de modification sur l'accueil" do

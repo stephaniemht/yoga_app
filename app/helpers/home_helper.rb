@@ -50,18 +50,27 @@ module HomeHelper
     { head: lines.first(head_size).join.strip, rest: lines.drop(head_size).join.strip, motto: motto }
   end
 
-  # Un créneau par jour de cours régulier, trié du lundi au dimanche.
-  def weekly_slots(courses)
-    courses.flat_map do |course|
-      course.course_schedules
-            .select { |cs| cs.weekday.present? && cs.time.present? }
-            .map { |cs| { course: course, weekday: cs.weekday, time: cs.time } }
-    end.sort_by { |slot| [slot[:weekday], slot[:time]] }
+  # Une ligne par cours régulier, avec tous ses créneaux, triée par premier créneau de la semaine.
+  def weekly_courses(courses)
+    courses.filter_map do |course|
+      schedules = course.course_schedules.select { |cs| cs.weekday.present? && cs.time.present? }
+      { course: course, schedules: schedules } if schedules.any?
+    end.sort_by { |row| row[:schedules].map { |cs| [cs.weekday, cs.time.strftime("%H%M")] }.min }
   end
 
-  # "Tous les lundis à 8h"
-  def weekly_phrase(weekday, time)
-    "Tous les #{ApplicationHelper::WEEKDAYS[weekday].downcase}s à #{short_time(time)}"
+  # "Tous les lundis et mercredis à 18h", "Du lundi au jeudi à 18h",
+  # "Tous les lundis à 8h et les mercredis à 18h30"
+  def schedule_phrase(schedules)
+    groups = schedules.sort_by { |cs| [cs.weekday, cs.time.strftime("%H%M")] }.group_by { |cs| short_time(cs.time) }
+    parts = groups.each_with_index.map do |(time, items), index|
+      days = items.map(&:weekday).uniq
+      if days.size >= 3 && days == (days.first..days.last).to_a
+        "du #{day_name(days.first)} au #{day_name(days.last)} à #{time}"
+      else
+        "#{index.zero? ? 'tous les' : 'les'} #{french_sentence(days.map { |day| "#{day_name(day)}s" })} à #{time}"
+      end
+    end
+    french_sentence(parts).upcase_first
   end
 
   # "Samedi 14 mars à 10h30"
@@ -83,6 +92,14 @@ module HomeHelper
   end
 
   private
+
+  def day_name(weekday)
+    ApplicationHelper::WEEKDAYS[weekday].downcase
+  end
+
+  def french_sentence(words)
+    words.to_sentence(words_connector: ", ", two_words_connector: " et ", last_word_connector: " et ")
+  end
 
   def paragraphs(text)
     text.to_s.gsub("\r\n", "\n").split(/\n\s*\n/).map(&:strip).reject(&:blank?)
