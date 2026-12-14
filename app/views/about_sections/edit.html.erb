@@ -32,7 +32,7 @@
         <% if @about_section.photos.attached? %>
           <div class="carousel-edit-preview">
             <% @about_section.photos.each do |image| %>
-              <%= image_tag image, class: "presentation-photo-thumb" %>
+              <%= attachment_image_tag image, :large, class: "presentation-photo-thumb" %>
             <% end %>
           </div>
         <% end %>

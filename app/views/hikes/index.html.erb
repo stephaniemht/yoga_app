@@ -2,13 +2,6 @@
 <% content_for :meta_description,
   "Randonnées yoga, treks et séjours bien-être dans la vallée de l’Ubaye avec Jennifer Camp, accompagnatrice en montagne : Barcelonnette, Pra Loup et alentours." %>
 
-<p class="sr-only">
-  Randonnée yoga, séjour bien-être et yoga en montagne dans la vallée de l’Ubaye (Barcelonnette, Pra Loup).
-</p>
-
-
-
-
 <div class="hike-index">
   <!-- Image de bannière -->
   <div class="hike-banner">
@@ -24,9 +17,9 @@
           <!-- Image à gauche -->
           <div class="hike-image">
             <% if hike.photo.attached? %>
-              <%= image_tag hike.photo, class: "hike-photo" %>
+              <%= attachment_image_tag hike.photo, :card, class: "hike-photo", alt: hike.title %>
             <% else %>
-              <%= image_tag "default_hike.jpg", class: "hike-photo" %>
+              <%= image_tag "default_hike.jpg", class: "hike-photo", alt: hike.title %>
             <% end %>
           </div>
 

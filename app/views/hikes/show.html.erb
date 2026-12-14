@@ -65,7 +65,7 @@
           <div class="hike-carousel-window">
             <div class="hike-carousel-track" data-track>
               <% @hike.carousel_photos.each_with_index do |photo, index| %>
-                <%= image_tag photo, class: "hike-carousel-image", alt: "#{@hike.title} - photo #{index + 1}" %>
+                <%= attachment_image_tag photo, :large, class: "hike-carousel-image", alt: "#{@hike.title} - photo #{index + 1}" %>
               <% end %>
             </div>
           </div>

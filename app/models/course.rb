@@ -1,6 +1,10 @@
 class Course < ApplicationRecord
   belongs_to :user, optional: true
-  has_one_attached :photo
+  has_one_attached :photo do |attachable|
+    attachable.variant :thumb, resize_to_fill: [240, 240], format: :webp, saver: { quality: 80 }, preprocessed: true
+    attachable.variant :card, resize_to_limit: [900, 900], format: :webp, saver: { quality: 80 }, preprocessed: true
+    attachable.variant :large, resize_to_limit: [1800, 1800], format: :webp, saver: { quality: 80 }, preprocessed: true
+  end
 
   # Cours récurrents : plusieurs créneaux jour + heure
   has_many :course_schedules, dependent: :destroy
@@ -31,6 +35,13 @@ class Course < ApplicationRecord
 
   def recurring?
     recurring == true
+  end
+
+  # URL lisible : /courses/298-yoga-vinyasa-pra-loup (find("298-...") retrouve l'id 298)
+  def to_param
+    return unless persisted?
+
+    [id, title.to_s.parameterize.presence].compact.join("-")
   end
 
   private

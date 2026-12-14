@@ -19,6 +19,8 @@ class CoursesController < ApplicationController
     # Si le cours est suspendu, seul l'admin peut le voir
     if @course.suspended? && !(user_signed_in? && current_user.admin?)
       redirect_to courses_path, alert: "Ce cours n'est pas disponible pour le moment."
+    elsif params[:id] != @course.to_param
+      redirect_to course_path(@course), status: :moved_permanently
     end
   end
 

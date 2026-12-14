@@ -5,6 +5,9 @@
 <% content_for :og_description, "Cours de yoga, randonnées yoga et séjours bien-être à Barcelonnette et vallée de l’Ubaye." %>
 
 <% content_for :head do %>
+  <%# Photo de fond de la bannière (CSS) : téléchargée dès le début de la page %>
+  <link rel="preload" as="image" href="<%= image_path("paysage_3.jpg") %>" fetchpriority="high">
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -55,9 +58,8 @@
 
 
 <div class="banner">
-  <%= image_tag "udslogo.png", alt: "Logo", class: "logo" %>
+  <%= image_tag "udslogo.png", alt: "L’Univers des Sens – yoga et randonnée en Ubaye", class: "logo" %>
   <h1 class="sr-only">Cours de yoga et randonnées yoga à Barcelonnette – L’Univers des Sens</h1>
-  <p class="sr-only">Yoga, randonnées bien-être et séjours dans la vallée de l’Ubaye.</p>
 </div>
 
 <div class="about-section">
@@ -77,14 +79,14 @@
         <div class="carousel-track" data-carousel-target="track">
           <% if @about_section&.photos&.attached? && @about_section.photos.any? %>
             <% @about_section.photos.each do |photo| %>
-              <%= image_tag photo, class: "carousel-image", alt: "Photo de Jennifer" %>
+              <%= attachment_image_tag photo, :large, class: "carousel-image", alt: "Yoga et randonnée en Ubaye avec Jennifer Camp" %>
             <% end %>
           <% else %>
-            <%= image_tag "diapo 1.jpg", class: "carousel-image", alt: "Image 1" %>
-            <%= image_tag "diapo 2.jpg", class: "carousel-image", alt: "Image 2" %>
-            <%= image_tag "diapo 3.jpg", class: "carousel-image", alt: "Image 3" %>
-            <%= image_tag "diapo 4.jpg", class: "carousel-image", alt: "Image 4" %>
-            <%= image_tag "diapo 5.jpg", class: "carousel-image", alt: "Image 5" %>
+            <%= image_tag "diapo 1.jpg", class: "carousel-image", alt: "Yoga et randonnée en Ubaye avec Jennifer Camp" %>
+            <%= image_tag "diapo 2.jpg", class: "carousel-image", alt: "Yoga et randonnée en Ubaye avec Jennifer Camp" %>
+            <%= image_tag "diapo 3.jpg", class: "carousel-image", alt: "Yoga et randonnée en Ubaye avec Jennifer Camp" %>
+            <%= image_tag "diapo 4.jpg", class: "carousel-image", alt: "Yoga et randonnée en Ubaye avec Jennifer Camp" %>
+            <%= image_tag "diapo 5.jpg", class: "carousel-image", alt: "Yoga et randonnée en Ubaye avec Jennifer Camp" %>
           <% end %>
         </div>
       </div>
@@ -145,9 +147,9 @@
 
     <div class="presentation-photo">
       <% if @presentation.photo.attached? %>
-        <%= image_tag @presentation.photo, class: "presentation-image" %>
+        <%= attachment_image_tag @presentation.photo, :medium, class: "presentation-image", alt: "Jennifer Camp, professeure de yoga et accompagnatrice en montagne" %>
       <% else %>
-        <%= image_tag "meditation.jpg", class: "presentation-image" %>
+        <%= image_tag "meditation.jpg", class: "presentation-image", alt: "Jennifer Camp, professeure de yoga et accompagnatrice en montagne" %>
       <% end %>
     </div>
 
@@ -244,9 +246,9 @@
           <!-- Image -->
           <div class="event-image">
             <% if course.photo&.attached? %>
-              <%= image_tag course.photo, class: "event-photo" %>
+              <%= attachment_image_tag course.photo, :thumb, class: "event-photo", alt: course.title %>
             <% else %>
-              <%= image_tag "default_course.jpg", class: "event-photo" %>
+              <%= image_tag "default_course.jpg", class: "event-photo", alt: course.title %>
             <% end %>
           </div>
 
@@ -292,9 +294,9 @@
           <!-- Image -->
           <div class="event-image">
             <% if course.photo&.attached? %>
-              <%= image_tag course.photo, class: "event-photo" %>
+              <%= attachment_image_tag course.photo, :thumb, class: "event-photo", alt: course.title %>
             <% else %>
-              <%= image_tag "default_course.jpg", class: "event-photo" %>
+              <%= image_tag "default_course.jpg", class: "event-photo", alt: course.title %>
             <% end %>
           </div>
 
@@ -330,9 +332,9 @@
         <!-- Image de la rando -->
         <div class="event-image">
           <% if @next_hike.photo&.attached? %>
-            <%= image_tag @next_hike.photo, class: "event-photo" %>
+            <%= attachment_image_tag @next_hike.photo, :thumb, class: "event-photo", alt: @next_hike.title %>
           <% else %>
-            <%= image_tag "default_hike.jpg", class: "event-photo" %>
+            <%= image_tag "default_hike.jpg", class: "event-photo", alt: @next_hike.title %>
           <% end %>
         </div>
 
@@ -382,9 +384,9 @@
 
 <div class="image-section">
   <div class="image-container">
-    <%= image_tag asset_path('paysage_2.jpg'), class: 'main-image', alt: 'Grande image principale' %>
-    <%= image_tag asset_path('1.jpg'), class: 'small-image top-right', alt: 'Petite image en haut à droite' %>
-    <%= image_tag asset_path('2.jpg'), class: 'small-image bottom-left', alt: 'Petite image en bas à gauche' %>
+    <%= image_tag asset_path('paysage_2.jpg'), class: 'main-image', alt: 'Paysage de montagne dans la vallée de l’Ubaye' %>
+    <%= image_tag asset_path('1.jpg'), class: 'small-image top-right', alt: 'Randonnée yoga en montagne près de Barcelonnette' %>
+    <%= image_tag asset_path('2.jpg'), class: 'small-image bottom-left', alt: 'Pratique du yoga en pleine nature en Ubaye' %>
   </div>
 </div>
 

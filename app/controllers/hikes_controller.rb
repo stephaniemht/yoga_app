@@ -7,6 +7,7 @@ class HikesController < ApplicationController
 
   def show
     @hike = Hike.find(params[:id])
+    redirect_to hike_path(@hike), status: :moved_permanently if params[:id] != @hike.to_param
   end
 
   def new

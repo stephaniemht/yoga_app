@@ -32,7 +32,7 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 gem "bootsnap", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-# gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 1.2"
 
 gem "bootstrap", "~> 5.2"
 gem "devise"
@@ -43,7 +43,6 @@ gem "sassc-rails"
 gem "cloudinary"
 gem "activestorage-cloudinary-service"
 gem "aws-sdk-s3", require: false
-gem 'sitemap_generator'
 
 group :development, :test do
   gem "dotenv-rails"

@@ -6,6 +6,8 @@ Rails.application.routes.draw do
   get "/politique-de-confidentialite", to: "pages#privacy_policy", as: :privacy_policy
   get "/mentions-legales", to: "pages#legal_mentions", as: :legal_mentions
   get "/randonnee", to: "pages#randonnee", as: :randonnee
+  get "/sitemap.xml", to: "sitemaps#show", as: :sitemap, format: false, defaults: { format: "xml" }
+  get "/sitemap.xml.gz", to: redirect("/sitemap.xml"), format: false
 
   resources :courses
   resources :hikes

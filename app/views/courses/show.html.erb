@@ -51,7 +51,7 @@
     <% end %>
 
     <% if @course.photo&.attached? %>
-      <%= image_tag @course.photo, class: "course-banner-image", alt: @course.title %>
+      <%= attachment_image_tag @course.photo, :large, class: "course-banner-image", alt: @course.title %>
     <% else %>
       <%= image_tag "Jenny.jpg", class: "course-banner-image", alt: @course.title %>
     <% end %>

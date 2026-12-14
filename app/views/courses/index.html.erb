@@ -2,11 +2,6 @@
 <% content_for :meta_description,
   "Cours de yoga à Barcelonnette, Pra Loup et en vallée de l’Ubaye avec Jennifer Camp : Vinyasa, Yin, yoga famille, séances en studio ou en plein air." %>
 
-<p class="sr-only">
-  Cours de yoga à Barcelonnette et dans la vallée de l’Ubaye : Vinyasa, Yin Yoga, bien-être et mobilité.
-</p>
-
-
 <div class="course-index">
   <!-- Image de bannière -->
   <div class="course-banner">
@@ -28,9 +23,9 @@
             <% end %>
 
             <% if course.photo.attached? %>
-              <%= image_tag course.photo, class: "course-photo" %>
+              <%= attachment_image_tag course.photo, :card, class: "course-photo", alt: course.title %>
             <% else %>
-              <%= image_tag "default_course.jpg", class: "course-photo" %>
+              <%= image_tag "default_course.jpg", class: "course-photo", alt: course.title %>
             <% end %>
           </div>
 

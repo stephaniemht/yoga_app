@@ -33,8 +33,8 @@ class HikeEditTest < ActionDispatch::IntegrationTest
     patch hike_path(@hike), params: { hike: { title: "Séjour Ubaye 2027", end_date: "2027-07-04" },
                                       remove_carousel_photo_ids: to_remove }
 
-    assert_redirected_to hike_path(@hike)
-    assert_equal "Séjour Ubaye 2027", @hike.reload.title
+    assert_redirected_to hike_path(@hike.reload)
+    assert_equal "Séjour Ubaye 2027", @hike.title
     assert_equal Date.new(2027, 7, 4), @hike.end_date
     assert_equal ["b.png"], filenames
   end

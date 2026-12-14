@@ -18,7 +18,7 @@
 
         <% if @presentation.photo.attached? %>
           <div class="presentation-photo-preview">
-            <%= image_tag @presentation.photo, class: "presentation-photo-thumb" %>
+            <%= attachment_image_tag @presentation.photo, :medium, class: "presentation-photo-thumb" %>
           </div>
         <% end %>
       </div>

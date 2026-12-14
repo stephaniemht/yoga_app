@@ -60,7 +60,7 @@
 
       <% if @hike.photo.attached? %>
         <div style="margin-top: 10px;">
-          <%= image_tag @hike.photo, style: "max-width: 220px; border-radius: 12px;" %>
+          <%= attachment_image_tag @hike.photo, :card, style: "max-width: 220px; border-radius: 12px;" %>
         </div>
       <% end %>
     </div>
@@ -83,7 +83,7 @@
                 <%= check_box_tag "remove_carousel_photo_ids[]", photo.id, false, id: nil, class: "carousel-remove-toggle" %>
               <% end %>
 
-              <%= image_tag photo, style: "width:110px; height:110px; object-fit:cover; border-radius:12px;" %>
+              <%= attachment_image_tag photo, :large, style: "width:110px; height:110px; object-fit:cover; border-radius:12px;" %>
 
               <% if user_signed_in? && current_user.admin? %>
                 <span class="carousel-delete-btn">✕</span>

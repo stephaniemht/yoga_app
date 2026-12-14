@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://luniversdessens.com/sitemap.xml.gz
+Sitemap: https://luniversdessens.com/sitemap.xml
