@@ -73,6 +73,9 @@
   gap: 12px;
   margin-top: auto;
 }
+.liste-prix { display: flex; flex-direction: column; line-height: 1.1; }
+.liste-prix-label { font-size: 0.8rem; color: var(--color-brume); margin-bottom: 2px; }
+.liste-prix .acc-prix { font: 600 1.6rem/1.1 var(--font-title); color: var(--color-lavande-fonce); }
 .liste-carte:hover .acc-bouton-ligne { background: var(--color-lavande-fonce); color: #fff; }
 
 .liste-texte {

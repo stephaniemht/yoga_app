@@ -55,7 +55,12 @@
             <p class="liste-lieu"><%= course.location %></p>
 
             <div class="liste-pied">
-              <span class="acc-prix"><% if course.price.present? %><%= number_with_precision(course.price, precision: 2, separator: ",", delimiter: " ", strip_insignificant_zeros: true) %> €<% end %></span>
+              <% if course.price.present? %>
+                <span class="liste-prix">
+                  <span class="liste-prix-label">Tarif</span>
+                  <span class="acc-prix"><%= number_with_precision(course.price, precision: 2, separator: ",", delimiter: " ", strip_insignificant_zeros: true) %> €</span>
+                </span>
+              <% end %>
               <span class="acc-bouton acc-bouton-plein acc-bouton-ligne">Plus d'informations</span>
             </div>
           </div>
