@@ -1,0 +1,23 @@
+<li>
+  <%= link_to course_path(course) do %>
+    <span class="acc-quand">
+      <span class="acc-jour acc-jour-<%= jour %>"><%= quand %></span>
+      <% if course.duration.present? %>
+        <span class="acc-heure">Durée du cours : <%= course.duration.downcase %></span>
+      <% end %>
+    </span>
+    <span class="acc-quoi">
+      <% if course.photo.attached? %>
+        <%= attachment_image_tag course.photo, :thumb, alt: "" %>
+      <% else %>
+        <%= image_tag "default_course.jpg", alt: "" %>
+      <% end %>
+      <span>
+        <span class="acc-titre"><%= course.title %></span>
+        <span class="acc-ou"><%= course.location %></span>
+      </span>
+    </span>
+    <span class="acc-prix"><% if course.price.present? %><%= number_with_precision(course.price, precision: 2, separator: ",", delimiter: " ", strip_insignificant_zeros: true) %> €<% end %></span>
+    <span class="acc-bouton acc-bouton-trait acc-bouton-ligne">Plus d'informations</span>
+  <% end %>
+</li>

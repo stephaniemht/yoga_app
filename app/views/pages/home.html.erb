@@ -141,29 +141,8 @@
             <h3>Chaque semaine</h3>
             <ul class="acc-planning">
               <% slots.each do |slot| %>
-                <% course = slot[:course] %>
-                <li>
-                  <%= link_to course_path(course) do %>
-                    <span class="acc-quand">
-                      <span class="acc-jour acc-jour-<%= slot[:weekday] %>"><%= ApplicationHelper::WEEKDAYS[slot[:weekday]] %></span>
-                      <span class="acc-heure"><%= slot[:time].strftime("%Hh%M") %><%= ", #{course.duration.downcase}" if course.duration.present? %></span>
-                    </span>
-                    <span class="acc-quoi">
-                      <% if course.photo.attached? %>
-                        <%= attachment_image_tag course.photo, :thumb, alt: "" %>
-                      <% else %>
-                        <%= image_tag "default_course.jpg", alt: "" %>
-                      <% end %>
-                      <span>
-                        <span class="acc-titre"><%= course.title %></span>
-                        <span class="acc-ou"><%= course.location %></span>
-                      </span>
-                    </span>
-                    <% if course.price.present? %>
-                      <span class="acc-prix"><%= number_with_precision(course.price, precision: 2, separator: ",", delimiter: " ", strip_insignificant_zeros: true) %> €</span>
-                    <% end %>
-                  <% end %>
-                </li>
+                <%= render "planning_row", course: slot[:course], jour: slot[:weekday],
+                                           quand: weekly_phrase(slot[:weekday], slot[:time]) %>
               <% end %>
             </ul>
           <% end %>
@@ -172,28 +151,8 @@
             <h3 class="acc-sous-titre">Prochaines dates</h3>
             <ul class="acc-planning">
               <% @upcoming_courses.each do |course| %>
-                <li>
-                  <%= link_to course_path(course) do %>
-                    <span class="acc-quand">
-                      <span class="acc-jour acc-jour-<%= course.start_time.to_date.cwday %>"><%= l(course.start_time.to_date, format: "%-d %b") %></span>
-                      <span class="acc-heure"><%= l(course.start_time.to_date, format: "%A").capitalize %>, <%= course.start_time.strftime("%Hh%M") %></span>
-                    </span>
-                    <span class="acc-quoi">
-                      <% if course.photo.attached? %>
-                        <%= attachment_image_tag course.photo, :thumb, alt: "" %>
-                      <% else %>
-                        <%= image_tag "default_course.jpg", alt: "" %>
-                      <% end %>
-                      <span>
-                        <span class="acc-titre"><%= course.title %></span>
-                        <span class="acc-ou"><%= course.location %></span>
-                      </span>
-                    </span>
-                    <% if course.price.present? %>
-                      <span class="acc-prix"><%= number_with_precision(course.price, precision: 2, separator: ",", delimiter: " ", strip_insignificant_zeros: true) %> €</span>
-                    <% end %>
-                  <% end %>
-                </li>
+                <%= render "planning_row", course: course, jour: course.start_time.to_date.cwday,
+                                           quand: date_phrase(course.start_time) %>
               <% end %>
             </ul>
           <% else %>

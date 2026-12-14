@@ -126,23 +126,26 @@
 .acc-evenements-grille { display: grid; gap: 64px; }
 .accueil .acc-evenements h3 { font-size: 1.3rem; margin-bottom: 18px; }
 .accueil .acc-evenements .acc-sous-titre { margin-top: 32px; }
-.acc-planning { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(46, 42, 59, 0.12); }
-.acc-planning li { border-bottom: 1px solid rgba(46, 42, 59, 0.12); }
+.acc-planning { list-style: none; margin: 0; padding: 6px 26px; background: #fff; border-radius: calc(var(--acc-r-photo) + 12px); }
+.acc-planning li + li { border-top: 1px solid rgba(46, 42, 59, 0.1); }
 .acc-planning a {
-  display: grid; grid-template-columns: 170px 1fr auto; gap: 18px; align-items: center;
-  padding: 18px 4px; text-decoration: none; color: inherit;
+  display: grid; grid-template-columns: 290px 1fr auto auto; gap: 24px; align-items: center;
+  padding: 18px 0; text-decoration: none; color: inherit;
 }
-.acc-planning a:hover { background: rgba(255, 255, 255, 0.6); color: inherit; }
+.acc-planning a:hover { color: inherit; }
+.acc-planning a:hover .acc-titre { text-decoration: underline; text-underline-offset: 4px; }
+.acc-planning a:hover .acc-bouton-trait { background: var(--color-text-main); color: var(--color-bg-page); }
 .acc-quand { font-family: var(--font-title); line-height: 1.25; }
-.acc-jour { display: inline-block; font-weight: 600; padding: 2px 12px; border-radius: 999px; margin-bottom: 4px; background: var(--color-primary); }
+.acc-jour { display: inline-block; white-space: nowrap; font-weight: 600; padding: 3px 14px; border-radius: 999px; margin-bottom: 6px; background: var(--color-primary); }
 .acc-jour-2, .acc-jour-5 { background: var(--color-accent); }
 .acc-jour-3, .acc-jour-6 { background: var(--color-abricot); }
-.acc-heure { display: block; padding-left: 12px; color: var(--color-brume); font-size: 0.95rem; }
+.acc-heure { display: block; padding-left: 14px; color: var(--color-brume); font-size: 0.95rem; }
 .acc-quoi { display: flex; gap: 14px; align-items: center; }
 .acc-quoi img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; flex: none; }
 .acc-titre { font-family: var(--font-title); font-weight: 500; letter-spacing: 0.02em; display: block; }
 .acc-ou { color: var(--color-brume); font-size: 0.93rem; }
-.acc-prix { font-family: var(--font-title); font-weight: 500; }
+.acc-prix { font-family: var(--font-title); font-weight: 500; white-space: nowrap; }
+.acc-bouton-ligne { min-height: 40px; padding: 0 20px; font-size: 0.92rem; white-space: nowrap; }
 .acc-note { color: var(--color-brume); font-size: 0.95rem; margin-top: 16px; }
 
 .acc-sejours { display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px; }
@@ -253,8 +256,10 @@
   .acc-porte figure { aspect-ratio: 4 / 3; }
   .acc-evenements { border-radius: 32px 32px 0 0; }
   .acc-evenements-grille, .acc-jennifer-grille, .acc-contact-grille, .acc-apropos { grid-template-columns: 1fr; gap: 44px; }
-  .acc-planning a { grid-template-columns: 104px 1fr; gap: 2px 14px; }
-  .acc-planning .acc-prix { grid-column: 2; color: var(--color-lavande-fonce); }
+  .acc-planning { padding: 4px 18px; }
+  .acc-planning a { grid-template-columns: 1fr auto; gap: 10px 14px; }
+  .acc-quand, .acc-quoi { grid-column: 1 / -1; }
+  .acc-planning .acc-prix { color: var(--color-lavande-fonce); }
   .acc-quoi img { display: none; }
   .acc-ou { display: block; }
   .acc-sejours { grid-template-columns: 1fr; }

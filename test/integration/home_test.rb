@@ -27,8 +27,9 @@ class HomeTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select ".acc-planning a[href=?]", course_path(@course) do
-      assert_select ".acc-jour", "Mardi"
-      assert_select ".acc-heure", "08h00, 1h"
+      assert_select ".acc-jour", "Tous les mardis à 8h"
+      assert_select ".acc-heure", "Durée du cours : 1h"
+      assert_select ".acc-bouton", "Plus d'informations"
     end
     assert_select ".acc-sejour", 3
     assert_select ".acc-sejour-vedette[href=?]", hike_path(@hikes.first)

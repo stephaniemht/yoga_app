@@ -59,6 +59,21 @@ module HomeHelper
     end.sort_by { |slot| [slot[:weekday], slot[:time]] }
   end
 
+  # "Tous les lundis à 8h"
+  def weekly_phrase(weekday, time)
+    "Tous les #{ApplicationHelper::WEEKDAYS[weekday].downcase}s à #{short_time(time)}"
+  end
+
+  # "Samedi 14 mars à 10h30"
+  def date_phrase(start_time)
+    "#{l(start_time.to_date, format: '%A %-d %B').capitalize} à #{short_time(start_time)}"
+  end
+
+  # 8h00 -> "8h", 10h30 -> "10h30"
+  def short_time(time)
+    time.strftime("%-Hh%M").delete_suffix("00")
+  end
+
   # "du 14 au 17 mai 2027" / "du 30 mai au 2 juin 2027"
   def stay_dates(hike)
     return l(hike.date, format: "%-d %B %Y") if hike.end_date.blank? || hike.end_date == hike.date
