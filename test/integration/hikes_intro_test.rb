@@ -10,15 +10,15 @@ class HikesIntroTest < ActionDispatch::IntegrationTest
   test "la page Rando Yoga affiche le texte actuel sans crayon pour les visiteurs" do
     get hikes_path
 
-    assert_select ".local-seo-content h2", HikesIntro::DEFAULTS[:title]
-    assert_select ".local-seo-content p", 2
-    assert_select ".local-seo-content a.acc-admin", 0
+    assert_select ".liste-texte h2", HikesIntro::DEFAULTS[:title]
+    assert_select ".liste-texte p", 2
+    assert_select ".liste-texte a.acc-admin", 0
   end
 
   test "l'admin modifie le texte depuis le crayon" do
     sign_in @admin
     get hikes_path
-    assert_select ".local-seo-content a.acc-admin[href=?]", edit_hikes_intro_path
+    assert_select ".liste-texte a.acc-admin[href=?]", edit_hikes_intro_path
 
     patch hikes_intro_path, params: { hikes_intro: {
       title: "Randonnée et yoga en montagne",
@@ -27,8 +27,8 @@ class HikesIntroTest < ActionDispatch::IntegrationTest
     assert_redirected_to hikes_path
 
     follow_redirect!
-    assert_select ".local-seo-content h2", "Randonnée et yoga en montagne"
-    assert_select ".local-seo-content p", "En pleine nature sauvage."
+    assert_select ".liste-texte h2", "Randonnée et yoga en montagne"
+    assert_select ".liste-texte p", "En pleine nature sauvage."
   end
 
   test "un visiteur ne peut pas modifier le texte" do

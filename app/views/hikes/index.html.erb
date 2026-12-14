@@ -2,58 +2,43 @@
 <% content_for :meta_description,
   "Randonnées yoga, treks et séjours bien-être dans la vallée de l’Ubaye avec Jennifer Camp, accompagnatrice en montagne : Barcelonnette, Pra Loup et alentours." %>
 
-<div class="hike-index">
-  <!-- Image de bannière -->
-  <div class="hike-banner">
-    <%= image_tag "paysage_4.jpg", class: "hike-banner-image", alt: "Randonnée yoga près de Barcelonnette dans la vallée de l’Ubaye" %>
-  </div>
+<div class="liste-page">
+  <header class="liste-banniere">
+    <%= image_tag "paysage_4.jpg", class: "liste-banniere-image", alt: "Randonnée yoga près de Barcelonnette dans la vallée de l’Ubaye" %>
+    <h1>Randonnées yoga en Ubaye</h1>
+  </header>
 
-  <div class="hike-content">
-    <h1 class="hike-title">Randonnées yoga en Ubaye</h1>
-
-    <div class="hike-list">
+  <div class="liste-contenu">
+    <div class="liste-cartes">
       <% @hikes.each do |hike| %>
-        <div class="hike-card">
-          <!-- Image à gauche -->
-          <div class="hike-image">
+        <%= link_to hike_path(hike), class: "liste-carte" do %>
+          <figure class="liste-photo">
             <% if hike.photo.attached? %>
               <%= attachment_image_tag hike.photo, :card, class: "hike-photo", alt: hike.title %>
             <% else %>
               <%= image_tag "default_hike.jpg", class: "hike-photo", alt: hike.title %>
             <% end %>
-          </div>
+          </figure>
 
-          <!-- Contenu principal (texte + bouton) -->
-          <div class="hike-main-content">
-            <!-- Infos à droite -->
-            <div class="hike-info">
-              <h2 class="hike-card-title"><%= hike.title %></h2>
-              <p><strong>Lieu :</strong> <%= hike.location %></p>
+          <div class="liste-corps">
+            <span class="acc-quand">
+              <span class="acc-jour"><%= stay_dates(hike).upcase_first %></span>
+              <span class="acc-heure"><%= stay_length(hike) %><%= ", départ à #{short_time(hike.time)}" if hike.time.present? %></span>
+            </span>
 
-              <% if hike.date.present? && hike.time.present? %>
-                <% datetime = DateTime.new(hike.date.year, hike.date.month, hike.date.day, hike.time.hour, hike.time.min) %>
-                <p><strong>Départ :</strong> <%= l(datetime, format: :long) %></p>
-              <% else %>
-                <p><strong>Départ :</strong> <%= l(hike.date, format: "%A %d %B %Y") %></p>
-              <% end %>
+            <h2 class="liste-titre"><%= hike.title %></h2>
+            <p class="liste-lieu"><%= hike.location %></p>
 
-              <% if hike.end_date.present? %>
-                <p><strong>Retour :</strong> <%= l(hike.end_date, format: "%A %d %B %Y") %></p>
-              <% end %>
-
-              <p><strong>Tarif :</strong> <%= hike.price %> €</p>
-            </div>
-
-            <!-- Bouton à droite -->
-            <div class="hike-button-container">
-              <a href="<%= hike_path(hike) %>" class="btn btn-primary">Voir la randonnée</a>
+            <div class="liste-pied">
+              <span class="acc-prix"><%= hike.price %> €</span>
+              <span class="acc-bouton acc-bouton-plein acc-bouton-ligne">Plus d'informations</span>
             </div>
           </div>
-        </div>
+        <% end %>
       <% end %>
     </div>
 
-    <section class="local-seo-content">
+    <section class="liste-texte">
       <% if user_signed_in? && current_user.admin? %>
         <%= link_to "✏️ Modifier le texte", edit_hikes_intro_path, class: "acc-admin" %>
       <% end %>
@@ -61,6 +46,6 @@
       <%= simple_format(@hikes_intro.body) %>
     </section>
 
-    <a href="<%= root_path %>" class="btn btn-secondary" data-turbo="false">← Retour à l'accueil</a>
+    <%= link_to "← Retour à l'accueil", root_path, class: "fiche-retour liste-retour", data: { turbo: false } %>
   </div>
 </div>

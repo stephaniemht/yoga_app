@@ -2,110 +2,68 @@
 <% content_for :meta_description,
   "Cours de yoga à Barcelonnette, Pra Loup et en vallée de l’Ubaye avec Jennifer Camp : Vinyasa, Yin, yoga famille, séances en studio ou en plein air." %>
 
-<div class="course-index">
-  <!-- Image de bannière -->
-  <div class="course-banner">
-    <%= image_tag "paysage_2.jpg", class: "course-banner-image", alt: "Cours de yoga à Barcelonnette dans la vallée de l’Ubaye" %>
-  </div>
+<div class="liste-page">
+  <header class="liste-banniere">
+    <%= image_tag "paysage_2.jpg", class: "liste-banniere-image", alt: "Cours de yoga à Barcelonnette dans la vallée de l’Ubaye" %>
+    <h1>Cours de yoga à Barcelonnette</h1>
+  </header>
 
-  <div class="course-content">
-    <h1 class="course-title">Cours de yoga à Barcelonnette</h1>
-
-    <div class="course-list">
+  <div class="liste-contenu">
+    <div class="liste-cartes">
       <% @courses.each do |course| %>
-        <div class="course-card">
-          <!-- Image à gauche -->
-          <div class="course-image" style="position: relative;">
+        <%= link_to course_path(course), class: "liste-carte" do %>
+          <figure class="liste-photo">
             <% if course.suspended? && user_signed_in? && current_user.admin? %>
-              <div class="suspended-ribbon">
-                Suspendu
-              </div>
+              <span class="suspended-ribbon">Suspendu</span>
             <% end %>
-
             <% if course.photo.attached? %>
               <%= attachment_image_tag course.photo, :card, class: "course-photo", alt: course.title %>
             <% else %>
               <%= image_tag "default_course.jpg", class: "course-photo", alt: course.title %>
             <% end %>
-          </div>
+          </figure>
 
-          <!-- Contenu principal (texte + bouton) -->
-          <div class="course-main-content">
-            <!-- Infos à droite -->
-            <div class="course-info">
-              <h2 class="course-card-title">
-                <%= course.title %>
-
-                <%# Badge "Suspendu" visible seulement pour l'admin %>
-                <% if user_signed_in? && current_user.admin? && course.suspended? %>
-                  <span class="course-badge-suspended-inline">Suspendu</span>
-                <% end %>
-              </h2>
-
-              <p><strong>Lieu :</strong> <%= course.location %></p>
-
-              <%# --- Si cours récurrent : on affiche les jours/horaires via course_schedules --- %>
-              <% if course.recurring? %>
-                <% days = {
-                  1 => "Lundi",
-                  2 => "Mardi",
-                  3 => "Mercredi",
-                  4 => "Jeudi",
-                  5 => "Vendredi",
-                  6 => "Samedi",
-                  7 => "Dimanche"
-                } %>
-
-                <% schedules = course.course_schedules
-                                     .where.not(weekday: nil, time: nil)
-                                     .order(:weekday, :time) %>
-
-                <% if schedules.any? %>
-                  <p><strong>Cours régulier :</strong></p>
-                  <ul class="course-recurring-list">
-                    <% schedules.each do |cs| %>
-                      <li><%= "#{days[cs.weekday]} à #{cs.time.strftime('%Hh%M')}" %></li>
-                    <% end %>
-                  </ul>
-                <% end %>
-
-                <%# Optionnel : si tu as aussi une prochaine date ponctuelle renseignée %>
-                <% if course.start_time.present? %>
-                  <p>
-                    <strong>Prochaine date ponctuelle :</strong>
-                    <%= l(course.start_time.to_date, format: :long) %> à
-                    <%= course.start_time.strftime("%Hh%M") %>
-                  </p>
-                <% end %>
-
+          <div class="liste-corps">
+            <% schedules = course.recurring? ? course.course_schedules.select { |cs| cs.weekday.present? && cs.time.present? } : [] %>
+            <span class="acc-quand">
+              <% if schedules.any? %>
+                <span class="acc-semaine" aria-hidden="true">
+                  <% 1.upto(7) do |day| %>
+                    <span<%= ' class="actif"'.html_safe if schedules.map(&:weekday).include?(day) %>><%= ApplicationHelper::WEEKDAYS[day][0] %></span>
+                  <% end %>
+                </span>
+                <span class="acc-phrase"><%= schedule_phrase(schedules) %></span>
+              <% elsif course.start_time.present? %>
+                <span class="acc-jour"><%= l(course.start_time.to_date, format: "%A %-d %B %Y").capitalize %> à <%= short_time(course.start_time) %></span>
               <% else %>
-                <%# --- Cours non récurrent : comme avant --- %>
-                <% if course.start_time.present? %>
-                  <p><strong>Date :</strong> <%= l(course.start_time.to_date, format: :long) %></p>
-                  <p><strong>Heure :</strong> <%= course.start_time.strftime("%Hh%M") %></p>
-                <% else %>
-                  <p><strong>Date :</strong> à venir</p>
-                <% end %>
+                <span class="acc-jour">Date à venir</span>
               <% end %>
-
-              <% if course.price.present? %>
-                <p>
-                  <strong>Tarif :</strong>
-                  <%= number_with_precision(course.price, precision: 2, separator: ",", delimiter: " ") %> €
-                </p>
+              <% if course.duration.present? %>
+                <span class="acc-heure">Durée du cours : <%= course.duration.downcase %></span>
               <% end %>
-            </div>
+              <% if schedules.any? && course.start_time.present? %>
+                <span class="acc-heure">Prochaine date ponctuelle : <%= l(course.start_time.to_date, format: "%-d %B %Y") %> à <%= short_time(course.start_time) %></span>
+              <% end %>
+            </span>
 
-            <!-- Bouton à droite -->
-            <div class="course-button-container">
-              <a href="<%= course_path(course) %>" class="btn btn-primary">Voir le cours</a>
+            <h2 class="liste-titre">
+              <%= course.title %>
+              <% if user_signed_in? && current_user.admin? && course.suspended? %>
+                <span class="course-badge-suspended-inline">Suspendu</span>
+              <% end %>
+            </h2>
+            <p class="liste-lieu"><%= course.location %></p>
+
+            <div class="liste-pied">
+              <span class="acc-prix"><% if course.price.present? %><%= number_with_precision(course.price, precision: 2, separator: ",", delimiter: " ", strip_insignificant_zeros: true) %> €<% end %></span>
+              <span class="acc-bouton acc-bouton-plein acc-bouton-ligne">Plus d'informations</span>
             </div>
           </div>
-        </div>
+        <% end %>
       <% end %>
     </div>
 
-    <section class="local-seo-content">
+    <section class="liste-texte">
       <h2>Yoga à Barcelonnette, Pra Loup et dans la vallée de l’Ubaye</h2>
       <p>
         Jennifer Camp, professeure de yoga multistyles, propose des cours de Yoga Vinyasa,
@@ -117,6 +75,6 @@
       </p>
     </section>
 
-    <a href="<%= root_path %>" class="btn btn-secondary" data-turbo="false">← Retour à l'accueil</a>
+    <%= link_to "← Retour à l'accueil", root_path, class: "fiche-retour liste-retour", data: { turbo: false } %>
   </div>
 </div>
