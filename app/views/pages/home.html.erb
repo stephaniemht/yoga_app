@@ -63,8 +63,11 @@
   <%# ---------- Bandeau : texte sur dégradé, photo entière à droite ---------- %>
   <section class="acc-hero">
     <div class="acc-hero-texte">
-      <p class="acc-hero-titre">Randonnée &amp; yoga pour se reconnecter à l’essentiel</p>
-      <h1>Cours de yoga et randonnées yoga à Barcelonnette, Pra Loup et dans la vallée de l’Ubaye, avec Jennifer Camp.</h1>
+      <% if user_signed_in? && current_user.admin? %>
+        <%= link_to "✏️ Modifier les textes", edit_page_texts_path(anchor: "section-0"), class: "acc-admin" %>
+      <% end %>
+      <p class="acc-hero-titre"><%= @textes["hero_surtitre"] %></p>
+      <h1><%= @textes["hero_titre"] %></h1>
       <div class="acc-actions">
         <%= link_to "Voir les cours de yoga", courses_path, class: "acc-bouton acc-bouton-plein" %>
         <%= link_to "Découvrir les séjours", hikes_path, class: "acc-bouton acc-bouton-trait" %>
@@ -87,36 +90,39 @@
   <%# ---------- Pratiquons ensemble : trois portes d’entrée ---------- %>
   <section class="acc-section" id="pratiquer">
     <div class="acc-wrap">
+      <% if user_signed_in? && current_user.admin? %>
+        <%= link_to "✏️ Modifier les textes", edit_page_texts_path(anchor: "section-1"), class: "acc-admin" %>
+      <% end %>
       <div class="acc-tete">
-        <h2>Pratiquons ensemble</h2>
-        <p>Deux expériences complémentaires pour prendre soin de vous : sur le tapis et en pleine nature.</p>
+        <h2><%= @textes["pratiquer_titre"] %></h2>
+        <p><%= @textes["pratiquer_intro"] %></p>
       </div>
 
       <div class="acc-portes">
         <%= link_to courses_path, class: "acc-porte" do %>
           <figure><%= image_tag "accueil_yoga.webp", alt: "Cours de yoga Vinyasa à Pra Loup" %></figure>
           <div>
-            <h3>Yoga</h3>
-            <p>Détendez votre esprit, renforcez votre corps et retrouvez de la fluidité dans le mouvement grâce au Vinyasa accessible à tous les niveaux.</p>
-            <span class="acc-porte-lieu">Studio et plein air, à Barcelonnette et Pra Loup</span>
+            <h3><%= @textes["yoga_titre"] %></h3>
+            <p><%= @textes["yoga_texte"] %></p>
+            <span class="acc-porte-lieu"><%= @textes["yoga_lieu"] %></span>
           </div>
         <% end %>
 
         <%= link_to hikes_path, class: "acc-porte" do %>
           <figure><%= image_tag "accueil_rando_yoga.webp", alt: "Séance de yoga en plein air pendant un séjour rando yoga" %></figure>
           <div>
-            <h3>Randonnée Yoga</h3>
-            <p>Marchez, respirez, pratiquez. Des sorties qui mêlent randonnée, yoga et reconnexion à soi au cœur de la nature de l’Ubaye.</p>
-            <span class="acc-porte-lieu">Sorties et séjours en montagne</span>
+            <h3><%= @textes["rando_yoga_titre"] %></h3>
+            <p><%= @textes["rando_yoga_texte"] %></p>
+            <span class="acc-porte-lieu"><%= @textes["rando_yoga_lieu"] %></span>
           </div>
         <% end %>
 
         <%= link_to randonnee_path, class: "acc-porte" do %>
           <figure><%= image_tag "rando_carousel_2.jpg", alt: "Groupe en randonnée guidée au bord d’un lac de montagne" %></figure>
           <div>
-            <h3>Randonnée guidée</h3>
-            <p>Je vous accompagne autour de Barcelonnette et Pra Loup pour vivre des randonnées guidées, pensées pour respirer, marcher et vous reconnecter à l'essentiel.</p>
-            <span class="acc-porte-lieu">Demi-journée, journée ou sur mesure</span>
+            <h3><%= @textes["rando_guidee_titre"] %></h3>
+            <p><%= @textes["rando_guidee_texte"] %></p>
+            <span class="acc-porte-lieu"><%= @textes["rando_guidee_lieu"] %></span>
           </div>
         <% end %>
       </div>
@@ -126,8 +132,11 @@
   <%# ---------- Prochains événements : planning + séjours ---------- %>
   <section class="acc-section acc-evenements" id="evenements">
     <div class="acc-wrap">
+      <% if user_signed_in? && current_user.admin? %>
+        <%= link_to "✏️ Modifier les textes", edit_page_texts_path(anchor: "section-2"), class: "acc-admin" %>
+      <% end %>
       <div class="acc-tete">
-        <h2>Prochains Événements Yoga &amp; Rando Yoga</h2>
+        <h2><%= @textes["evenements_titre"] %></h2>
         <div class="acc-actions">
           <%= link_to "Voir tous les cours de yoga", courses_path, class: "acc-bouton acc-bouton-plein" %>
           <%= link_to "Voir toutes les randonnées", hikes_path, class: "acc-bouton acc-bouton-trait" %>
@@ -306,8 +315,11 @@
   <section class="acc-section acc-contact" id="contact">
     <div class="acc-wrap acc-contact-grille">
       <div>
-        <h2>Contact</h2>
-        <p class="acc-accroche">Une question sur les cours de yoga ou les randonnées bien-être ?</p>
+        <% if user_signed_in? && current_user.admin? %>
+          <%= link_to "✏️ Modifier les textes", edit_page_texts_path(anchor: "section-3"), class: "acc-admin" %>
+        <% end %>
+        <h2><%= @textes["contact_titre"] %></h2>
+        <p class="acc-accroche"><%= @textes["contact_accroche"] %></p>
         <div class="acc-coordonnees">
           <span>Jennifer CAMP</span>
           <a href="tel:+33695218666">06&nbsp;95&nbsp;21&nbsp;86&nbsp;66</a>

@@ -226,6 +226,15 @@
   border-radius: 999px;
 }
 
+/* Page « Modifier les textes de l’accueil » : un bloc par section */
+.textes-section { margin: 0 0 36px; padding: 0; border: 0; scroll-margin-top: 110px; }
+.textes-section legend {
+  font: 500 1.15rem var(--font-title);
+  color: var(--color-lavande-fonce);
+  margin-bottom: 18px;
+}
+.presentation-edit-input.textes-champ { resize: vertical; line-height: 1.5; }
+
 /* === GROUPES DE CHAMPS === */
 .presentation-edit-group {
   margin-bottom: 25px;

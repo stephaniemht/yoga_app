@@ -42,7 +42,7 @@
 .acc-bouton-blanc:hover { background: var(--color-text-main); color: var(--color-bg-page); }
 
 .acc-admin {
-  display: inline-block; margin-bottom: 16px; padding: 6px 14px;
+  display: inline-block; align-self: flex-start; margin-bottom: 16px; padding: 6px 14px;
   border-radius: 999px; background: #fff; color: var(--color-text-main);
   font: 500 0.9rem var(--font-title); text-decoration: none;
   box-shadow: 0 4px 12px rgba(46, 42, 59, 0.12);

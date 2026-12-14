@@ -20,6 +20,7 @@ Rails.application.routes.draw do
   resources :presentations, only: [:edit, :update]
   resource :about_section, only: [:edit, :update]
   resource :hikes_intro, only: [:edit, :update]
+  resource :page_texts, only: [:edit, :update]
 
 
   namespace :admin do

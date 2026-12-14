@@ -20,6 +20,7 @@ class PagesController < ApplicationController
       .order(:date, :time)
       .limit(3)
 
+    @textes = PageText.home
     @presentation = Presentation.first_or_create
     @about_section = AboutSection.first_or_create!(
       title: "RANDONNÉE & YOGA POUR SE RECONNECTER À L’ESSENTIEL"

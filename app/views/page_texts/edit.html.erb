@@ -1,0 +1,25 @@
+<div class="presentation-edit-section">
+  <div class="presentation-edit-card">
+
+    <h1 class="presentation-edit-title">Modifier les textes de l’accueil</h1>
+
+    <%= form_with url: page_texts_path, method: :patch, local: true do |f| %>
+      <% PageText::HOME.each_with_index do |(section, fields), index| %>
+        <fieldset class="textes-section" id="section-<%= index %>">
+          <legend><%= section %></legend>
+          <% fields.each do |key, (label, _default)| %>
+            <div class="presentation-edit-group">
+              <%= f.label "page_texts[#{key}]", label, class: "presentation-edit-label" %>
+              <%= f.text_area "page_texts[#{key}]", value: @textes[key], rows: @textes[key].length > 90 ? 3 : 1,
+                    class: "presentation-edit-input textes-champ" %>
+            </div>
+          <% end %>
+        </fieldset>
+      <% end %>
+
+      <p class="small-hint">Un champ laissé vide reprend son texte d’origine.</p>
+      <%= f.submit "Enregistrer", class: "presentation-edit-submit" %>
+    <% end %>
+
+  </div>
+</div>
