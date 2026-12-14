@@ -63,6 +63,28 @@
   align-items: stretch;
 }
 
+/* Fiche du cours : photo en couleur à côté des informations */
+.course-show .course-content:has(.course-fiche-photo) { max-width: 1120px; }
+.course-show .course-fiche-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 32px;
+  align-items: start;
+}
+.course-show .course-photo { margin: 0; }
+.course-show .course-photo img {
+  display: block;
+  width: 100%;
+  max-height: 640px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.course-show .course-fiche-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
 /* Titre */
 .course-show .course-title,
 .hike-show .hike-title {
@@ -173,6 +195,9 @@
 
 /* --- Responsive --- */
 @media (max-width: 768px) {
+  .course-show .course-fiche-photo { grid-template-columns: 1fr; gap: 22px; }
+  .course-show .course-photo img { max-height: 420px; }
+
   .course-show .course-banner,
   .hike-show .hike-banner {
     height: 280px;

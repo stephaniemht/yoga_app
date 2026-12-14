@@ -60,7 +60,14 @@
   <!-- Contenu principal sous la bannière -->
   <div class="course-content">
     <div class="course-info-container">
+      <div class="course-fiche<%= " course-fiche-photo" if @course.photo&.attached? %>">
+      <% if @course.photo&.attached? %>
+        <figure class="course-photo">
+          <%= attachment_image_tag @course.photo, :card, alt: @course.title %>
+        </figure>
+      <% end %>
 
+      <div class="course-fiche-texte">
       <!-- Titre du cours -->
       <h1 class="course-title">
         <%= @course.title %>
@@ -94,16 +101,6 @@
 
         <%# --- Affichage du planning si cours récurrent (= via course_schedules) --- %>
         <% if @course.recurring? %>
-          <% days = {
-            1 => "Lundi",
-            2 => "Mardi",
-            3 => "Mercredi",
-            4 => "Jeudi",
-            5 => "Vendredi",
-            6 => "Samedi",
-            7 => "Dimanche"
-          } %>
-
           <% schedules = @course.course_schedules
                                .where.not(weekday: nil, time: nil)
                                .order(:weekday, :time) %>
@@ -113,7 +110,7 @@
             <ul class="course-recurring-list">
               <% schedules.each do |cs| %>
                 <li>
-                  <%= "#{days[cs.weekday]} à #{cs.time.strftime('%Hh%M')}" %>
+                  <%= weekly_phrase(cs.weekday, cs.time) %>
                 </li>
               <% end %>
             </ul>
@@ -136,6 +133,8 @@
             <%= number_with_precision(@course.price, precision: 2, separator: ",", delimiter: " ") %> €
           </p>
         <% end %>
+      </div>
+      </div>
       </div>
 
       <!-- Actions admin -->
