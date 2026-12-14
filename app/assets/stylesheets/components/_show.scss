@@ -41,7 +41,6 @@
 }
 
 /* --- Contenu principal : bloc sous la bannière --- */
-.course-show .course-content,
 .hike-show .hike-content {
   max-width: 900px;
   margin: 32px auto 0 !important; /* >>> FORCÉ sous la bannière <<< */
@@ -51,7 +50,6 @@
 }
 
 /* Carte principale */
-.course-show .course-info-container,
 .hike-show .hike-info-container {
   background: #ffffff;
   border-radius: 18px;
@@ -63,30 +61,7 @@
   align-items: stretch;
 }
 
-/* Fiche du cours : photo en couleur à côté des informations */
-.course-show .course-content:has(.course-fiche-photo) { max-width: 1120px; }
-.course-show .course-fiche-photo {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 32px;
-  align-items: start;
-}
-.course-show .course-photo { margin: 0; }
-.course-show .course-photo img {
-  display: block;
-  width: 100%;
-  max-height: 640px;
-  object-fit: cover;
-  border-radius: 14px;
-}
-.course-show .course-fiche-texte {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
 /* Titre */
-.course-show .course-title,
 .hike-show .hike-title {
   font-family: var(--font-title);
   font-size: 1.9rem;
@@ -98,7 +73,6 @@
   position: relative;
 }
 
-.course-show .course-title::after,
 .hike-show .hike-title::after {
   content: "";
   position: absolute;
@@ -111,7 +85,6 @@
 }
 
 /* Détails : date, lieu, tarif, etc. */
-.course-show .course-details,
 .hike-show .hike-details {
   background: rgba(248, 244, 255, 0.9);
   padding: 18px 18px;
@@ -122,14 +95,12 @@
   font-family: var(--font-text);
 }
 
-.course-show .course-details p,
 .hike-show .hike-details p {
   font-size: 0.98rem;
   margin: 4px 0;
   color: var(--color-text-main);
 }
 
-.course-show .course-details p strong,
 .hike-show .hike-details p strong {
   font-weight: 600;
 }
@@ -171,7 +142,6 @@
 }
 
 /* Bouton retour */
-.course-show .course-back-button,
 .hike-show .hike-back-button {
   display: inline-block;
   margin-top: 24px;
@@ -186,7 +156,6 @@
   transition: background 0.3s ease-in-out, transform 0.2s ease;
 }
 
-.course-show .course-back-button:hover,
 .hike-show .hike-back-button:hover {
   background: var(--color-accent);
   color: #fff;
@@ -195,26 +164,21 @@
 
 /* --- Responsive --- */
 @media (max-width: 768px) {
-  .course-show .course-fiche-photo { grid-template-columns: 1fr; gap: 22px; }
-  .course-show .course-photo img { max-height: 420px; }
 
   .course-show .course-banner,
   .hike-show .hike-banner {
     height: 280px;
   }
 
-  .course-show .course-content,
   .hike-show .hike-content {
     margin: 24px auto 0 !important;
     padding: 0 16px;
   }
 
-  .course-show .course-info-container,
   .hike-show .hike-info-container {
     padding: 22px 18px 20px;
   }
 
-  .course-show .course-title,
   .hike-show .hike-title {
     font-size: 1.6rem;
   }
@@ -226,11 +190,101 @@
     align-items: flex-start;
   }
 
-  .course-show .course-back-button,
   .hike-show .hike-back-button {
     font-size: 0.85rem;
     padding: 9px 16px;
   }
+}
+
+/* --- Fiche d'un cours de yoga --- */
+.cours-fiche {
+  max-width: 820px;
+  margin: -72px auto 0;
+  padding: 16px;
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  border-radius: 40px;
+  box-shadow: 0 24px 60px rgba(46, 42, 59, 0.1);
+}
+.cours-fiche-photo {
+  max-width: 1180px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 8px;
+}
+.cours-photo { margin: 0; }
+.cours-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  object-fit: cover;
+  border-radius: 28px;
+}
+.cours-texte { padding: 28px 36px 32px; }
+.cours-retour {
+  display: inline-block;
+  margin-bottom: 18px;
+  font: 500 0.92rem var(--font-title);
+  color: var(--color-brume);
+  text-decoration: none;
+}
+.cours-retour:hover { color: var(--color-text-main); text-decoration: underline; text-underline-offset: 4px; }
+.cours-titre {
+  font: 500 2.3rem/1.15 var(--font-title);
+  text-transform: none;
+  margin: 0 0 28px;
+  color: var(--color-text-main);
+}
+.cours-infos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0 0 28px;
+}
+.cours-infos > div {
+  background: var(--color-lavande-pale);
+  border-radius: 18px;
+  padding: 14px 18px;
+}
+.cours-infos > div:nth-child(2) { background: var(--color-abricot-pale); }
+.cours-infos > div:nth-child(3) { background: #FFE8EE; }
+.cours-infos > div:nth-child(4) { background: #E4F0E6; }
+.cours-infos dt {
+  font: 400 0.85rem var(--font-text);
+  color: var(--color-brume);
+  margin-bottom: 4px;
+}
+.cours-infos dd {
+  font: 500 1.02rem/1.35 var(--font-title);
+  color: var(--color-text-main);
+  margin: 0;
+}
+.cours-infos dd + dd { margin-top: 2px; }
+.cours-description p {
+  font-size: 1.04rem;
+  line-height: 1.75;
+  color: #4A4458;
+  margin: 0 0 12px;
+  max-width: 62ch;
+}
+.cours-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+.course-show .cours-texte .admin-actions { justify-content: flex-start; margin-top: 22px; }
+
+@media (max-width: 900px) {
+  .cours-fiche { margin: -48px 14px 0; padding: 10px; border-radius: 30px; }
+  .cours-fiche-photo { grid-template-columns: 1fr; }
+  .cours-photo img { min-height: 0; height: auto; max-height: 420px; border-radius: 22px; }
+  .cours-texte { padding: 20px 14px 22px; }
+  .cours-titre { font-size: 1.8rem; margin-bottom: 20px; }
+  .cours-infos > div:nth-child(-n+2) { grid-column: 1 / -1; }
+  .cours-actions .acc-bouton { flex: 1 1 100%; }
 }
 
 /* --- Carrousel photos randonnée --- */

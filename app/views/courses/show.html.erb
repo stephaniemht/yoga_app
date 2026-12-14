@@ -51,93 +51,73 @@
     <% end %>
 
     <% if @course.photo&.attached? %>
-      <%= attachment_image_tag @course.photo, :large, class: "course-banner-image", alt: @course.title %>
+      <%= attachment_image_tag @course.photo, :large, class: "course-banner-image", alt: "" %>
     <% else %>
       <%= image_tag "Jenny.jpg", class: "course-banner-image", alt: @course.title %>
     <% end %>
   </div>
 
-  <!-- Contenu principal sous la bannière -->
-  <div class="course-content">
-    <div class="course-info-container">
-      <div class="course-fiche<%= " course-fiche-photo" if @course.photo&.attached? %>">
-      <% if @course.photo&.attached? %>
-        <figure class="course-photo">
-          <%= attachment_image_tag @course.photo, :card, alt: @course.title %>
-        </figure>
+  <div class="cours-fiche<%= " cours-fiche-photo" if @course.photo&.attached? %>">
+    <% if @course.photo&.attached? %>
+      <figure class="cours-photo">
+        <%= attachment_image_tag @course.photo, :card, alt: @course.title %>
+      </figure>
+    <% end %>
+
+    <div class="cours-texte">
+      <%= link_to "← Tous les cours de yoga", courses_path, class: "cours-retour" %>
+
+      <h1 class="cours-titre"><%= @course.title %></h1>
+
+      <%# Badge "Suspendu" visible uniquement pour l'admin %>
+      <% if user_signed_in? && current_user.admin? && @course.suspended? %>
+        <span class="course-badge-suspended">Suspendu (non visible pour les visiteurs)</span>
       <% end %>
 
-      <div class="course-fiche-texte">
-      <!-- Titre du cours -->
-      <h1 class="course-title">
-        <%= @course.title %>
-
-        <%# Badge "Suspendu" visible uniquement pour l'admin %>
-        <% if user_signed_in? && current_user.admin? && @course.suspended? %>
-          <span class="course-badge-suspended">
-            Suspendu (non visible pour les visiteurs)
-          </span>
-        <% end %>
-      </h1>
-
-      <!-- Bloc détails -->
-      <div class="course-details">
-        <% if @course.description.present? %>
-          <div class="course-description">
-            <strong>Description :</strong>
-            <%= simple_format(@course.description) %>
+      <% schedules = @course.recurring? ? @course.course_schedules.where.not(weekday: nil, time: nil).order(:weekday, :time) : [] %>
+      <dl class="cours-infos">
+        <% if schedules.any? || @course.start_time.present? %>
+          <div>
+            <dt>Horaires</dt>
+            <% schedules.each do |cs| %>
+              <dd><%= weekly_phrase(cs.weekday, cs.time) %></dd>
+            <% end %>
+            <% if @course.start_time.present? %>
+              <dd><%= l(@course.start_time.to_date, format: "%A %-d %B %Y").capitalize %> à <%= short_time(@course.start_time) %></dd>
+            <% end %>
           </div>
-          <hr>
         <% end %>
-
-
         <% if @course.location.present? %>
-          <p>
-            <strong>Lieu :</strong>
-            <%= @course.location.presence || "Barcelonnette – Vallée de l’Ubaye / Pra Loup" %>
-          </p>
-
+          <div>
+            <dt>Lieu</dt>
+            <dd><%= @course.location %></dd>
+          </div>
         <% end %>
-
-        <%# --- Affichage du planning si cours récurrent (= via course_schedules) --- %>
-        <% if @course.recurring? %>
-          <% schedules = @course.course_schedules
-                               .where.not(weekday: nil, time: nil)
-                               .order(:weekday, :time) %>
-
-          <% if schedules.any? %>
-            <p><strong>Cours régulier :</strong></p>
-            <ul class="course-recurring-list">
-              <% schedules.each do |cs| %>
-                <li>
-                  <%= weekly_phrase(cs.weekday, cs.time) %>
-                </li>
-              <% end %>
-            </ul>
-          <% end %>
-        <% end %>
-
-        <%# --- Date ponctuelle / prochaine séance si renseignée --- %>
-        <% if @course.start_time.present? %>
-          <p><strong>Date :</strong> <%= l(@course.start_time.to_date, format: "%A %d %B %Y") %></p>
-          <p><strong>Heure :</strong> <%= @course.start_time.strftime("%Hh%M") %></p>
-        <% end %>
-
         <% if @course.duration.present? %>
-          <p><strong>Durée :</strong> <%= @course.duration %></p>
+          <div>
+            <dt>Durée</dt>
+            <dd><%= @course.duration.downcase %></dd>
+          </div>
         <% end %>
-
         <% if @course.price.present? %>
-          <p>
-            <strong>Tarif :</strong>
-            <%= number_with_precision(@course.price, precision: 2, separator: ",", delimiter: " ") %> €
-          </p>
+          <div>
+            <dt>Tarif</dt>
+            <dd><%= number_with_precision(@course.price, precision: 2, separator: ",", delimiter: " ", strip_insignificant_zeros: true) %> €</dd>
+          </div>
         <% end %>
-      </div>
-      </div>
+      </dl>
+
+      <% if @course.description.present? %>
+        <div class="cours-description">
+          <%= simple_format(@course.description) %>
+        </div>
+      <% end %>
+
+      <div class="cours-actions">
+        <a class="acc-bouton acc-bouton-plein" href="tel:+33695218666">Appeler pour réserver</a>
+        <a class="acc-bouton acc-bouton-trait" href="mailto:jennypraloup@gmail.com">Envoyer un email</a>
       </div>
 
-      <!-- Actions admin -->
       <% if user_signed_in? && current_user.admin? %>
         <div class="admin-actions">
           <%= link_to "Modifier", edit_course_path(@course), class: "btn btn-warning" %>
@@ -149,9 +129,6 @@
                       class: "btn btn-danger" %>
         </div>
       <% end %>
-
-      <!-- Bouton de retour -->
-      <a href="<%= courses_path %>" class="course-back-button">← Retour aux cours</a>
     </div>
   </div>
 </div>
