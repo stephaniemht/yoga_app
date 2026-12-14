@@ -2,11 +2,12 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["track"]
+  static targets = ["track", "counter"]
 
   connect() {
     this.index = 0
     this.slides = this.trackTarget.querySelectorAll(".carousel-image")
+    this.updateCounter()
   }
 
   previous() {
@@ -24,5 +25,10 @@ export default class extends Controller {
   updatePosition() {
     const offset = -this.index * 100
     this.trackTarget.style.transform = `translateX(${offset}%)`
+    this.updateCounter()
+  }
+
+  updateCounter() {
+    if (this.hasCounterTarget) this.counterTarget.textContent = `${this.index + 1} / ${this.slides.length}`
   }
 }

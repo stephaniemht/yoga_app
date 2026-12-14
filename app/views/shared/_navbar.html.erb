@@ -7,8 +7,8 @@
 
 
     <!-- Burger -->
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Ouvrir le menu">
+      Menu <span aria-hidden="true">☰</span>
     </button>
 
     <!-- Liens -->
@@ -17,9 +17,9 @@
       <li class="nav-item"><%= link_to "Accueil", root_path, class: "nav-link", data: { turbo: false } %></li>
       <li class="nav-item"><%= link_to "Yoga", courses_path, class: "nav-link" %></li>
       <li class="nav-item"><%= link_to "Rando Yoga", hikes_path, class: "nav-link" %></li>
-      <li class="nav-item"><%= link_to "RANDONNEE", randonnee_path, class: "nav-link", data: { turbo: false } %></li>
+      <li class="nav-item"><%= link_to "Randonnée", randonnee_path, class: "nav-link", data: { turbo: false } %></li>
       <li class="nav-item"><%= link_to "Événements", root_path(anchor: 'evenements'), class: "nav-link", data: { turbo: false } %></li>
-      <li class="nav-item"><%= link_to "Contact", root_path(anchor: 'contact'), class: "nav-link", data: { turbo: false } %></li>
+      <li class="nav-item"><%= link_to "Contact", root_path(anchor: 'contact'), class: "nav-link nav-link-contact", data: { turbo: false } %></li>
 
 
         <% if user_signed_in? && current_user.admin? %>

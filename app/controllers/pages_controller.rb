@@ -14,11 +14,11 @@ class PagesController < ApplicationController
       .where(recurring: true, suspended: [false, nil])
       .includes(:course_schedules)
 
-    # 🥾 Prochaine randonnée (tu peux garder ta logique actuelle si elle était différente)
-    @next_hike = Hike
+    # 🥾 Prochains séjours / randonnées (le premier est mis en avant)
+    @upcoming_hikes = Hike
       .where("date >= ?", Date.current)
       .order(:date, :time)
-      .first
+      .limit(3)
 
     @presentation = Presentation.first_or_create
     @about_section = AboutSection.first_or_create!(

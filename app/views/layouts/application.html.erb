@@ -58,7 +58,7 @@
   </head>
 
 
-  <body>
+  <body class="<%= yield(:body_class) %>">
     <%= render "shared/navbar" %>
     <%= render "shared/flashes" %>
 
@@ -66,39 +66,38 @@
 
     <footer class="footer-section">
       <div class="footer-container">
-        <div class="footer-logo">
-          <%= link_to root_path, data: { turbo: false } do %>
-            <%= image_tag "udslogo.png", alt: "L’Univers des Sens", class: "footer-logo-img" %>
+        <div class="footer-marque">
+          <%= link_to root_path, data: { turbo: false }, "aria-label": "L’Univers des Sens, accueil" do %>
+            <%= image_tag "udslogo.png", alt: "", class: "footer-logo-img" %>
           <% end %>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/randoubaye?locale=fr_FR" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/univers_des_sens/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@jennycamp04yoga/videos" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
         </div>
 
-        <nav class="footer-nav">
+        <nav class="footer-nav" aria-label="L’Univers des Sens">
+          <h2>L’Univers des Sens</h2>
           <ul>
             <li><%= link_to "Accueil", root_path, data: { turbo: false } %></li>
             <li><%= link_to "Événements", root_path(anchor: 'evenements'), data: { turbo: false } %></li>
+            <li><%= link_to "Contact", root_path(anchor: 'contact'), data: { turbo: false } %></li>
             <li><%= link_to "Politique de Confidentialité", privacy_policy_path %></li>
             <li><%= link_to "Mentions Légales", legal_mentions_path %></li>
-            <li><%= link_to "Contact", root_path(anchor: 'contact'), data: { turbo: false } %></li>
           </ul>
         </nav>
 
-        <nav class="footer-nav footer-nav-secondary" aria-label="Yoga et randonnée en Ubaye">
+        <nav class="footer-nav" aria-label="Yoga et randonnée en Ubaye">
+          <h2>Yoga &amp; randonnée en Ubaye</h2>
           <ul>
             <% landing_pages.each do |label, path| %>
               <li><%= link_to label, path %></li>
             <% end %>
           </ul>
         </nav>
-
-        <div class="footer-social">
-          <a href="https://www.facebook.com/randoubaye?locale=fr_FR" target="_blank"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://www.instagram.com/univers_des_sens/" target="_blank"><i class="fab fa-instagram"></i></a>
-          <a href="https://www.youtube.com/@jennycamp04yoga/videos" target="_blank"><i class="fab fa-youtube"></i></a>
-        </div>
-
-        <hr class="footer-divider">
-        <p class="footer-rights">&copy; <%= Time.now.year %> L'Univers des Sens - Tous droits réservés.</p>
       </div>
+      <p class="footer-rights">&copy; <%= Time.now.year %> L'Univers des Sens - Tous droits réservés.</p>
     </footer>
 
 

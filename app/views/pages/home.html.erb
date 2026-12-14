@@ -56,381 +56,316 @@
   </script>
 <% end %>
 
+<% content_for :body_class, "page-accueil" %>
 
-<div class="banner">
-  <%= image_tag "udslogo.png", alt: "L’Univers des Sens – yoga et randonnée en Ubaye", class: "logo" %>
-  <h1 class="sr-only">Cours de yoga et randonnées yoga à Barcelonnette – L’Univers des Sens</h1>
-</div>
+<div class="accueil">
 
-<div class="about-section">
-  <div class="about-content row-layout">
+  <%# ---------- Bandeau : texte sur dégradé, photo entière à droite ---------- %>
+  <section class="acc-hero">
+    <div class="acc-hero-texte">
+      <p class="acc-hero-titre">Randonnée &amp; yoga pour se reconnecter à l’essentiel</p>
+      <h1>Cours de yoga et randonnées yoga à Barcelonnette, Pra Loup et dans la vallée de l’Ubaye, avec Jennifer Camp.</h1>
+      <div class="acc-actions">
+        <%= link_to "Voir les cours de yoga", courses_path, class: "acc-bouton acc-bouton-plein" %>
+        <%= link_to "Découvrir les séjours", hikes_path, class: "acc-bouton acc-bouton-trait" %>
+      </div>
+    </div>
 
-    <!-- Colonne gauche : Carrousel -->
-    <div class="carousel-container" data-controller="carousel">
+    <div class="acc-hero-photo" role="img" aria-label="Séance de yoga en groupe au bord d’un lac de montagne">
+      <%= image_tag "udslogo.png", alt: "", class: "acc-hero-logo" %>
+    </div>
 
-      <% if user_signed_in? && current_user.admin? %>
-        <%= link_to edit_about_section_path(@about_section),
-            class: "presentation-edit-button" do %>
-          ✏️ Modifier la section
+    <div class="acc-crete" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0 120 L0 96 L120 88 L210 62 L262 74 L340 40 L402 58 L470 30 L540 66 L610 52 L690 18 L748 44 L812 34 L880 70 L960 50 L1030 76 L1110 46 L1180 64 L1262 38 L1330 60 L1440 52 L1440 120 Z" fill="currentColor"/>
+        <path class="acc-crete-trait" d="M0 96 L120 88 L210 62 L262 74 L340 40 L402 58 L470 30 L540 66 L610 52 L690 18 L748 44 L812 34 L880 70 L960 50 L1030 76 L1110 46 L1180 64 L1262 38 L1330 60 L1440 52"/>
+        <circle class="acc-crete-point" cx="690" cy="6" r="5"/>
+      </svg>
+    </div>
+  </section>
+
+  <%# ---------- Pratiquons ensemble : trois portes d’entrée ---------- %>
+  <section class="acc-section" id="pratiquer">
+    <div class="acc-wrap">
+      <div class="acc-tete">
+        <h2>Pratiquons ensemble</h2>
+        <p>Deux expériences complémentaires pour prendre soin de vous : sur le tapis et en pleine nature.</p>
+      </div>
+
+      <div class="acc-portes">
+        <%= link_to courses_path, class: "acc-porte" do %>
+          <figure><%= image_tag "accueil_yoga.webp", alt: "Cours de yoga Vinyasa à Pra Loup" %></figure>
+          <div>
+            <h3>Yoga</h3>
+            <p>Détendez votre esprit, renforcez votre corps et retrouvez de la fluidité dans le mouvement grâce au Vinyasa accessible à tous les niveaux.</p>
+            <span class="acc-porte-lieu">Studio et plein air, à Barcelonnette et Pra Loup</span>
+          </div>
         <% end %>
-      <% end %>
 
-      <div class="carousel-window">
-        <div class="carousel-track" data-carousel-target="track">
-          <% if @about_section&.photos&.attached? && @about_section.photos.any? %>
-            <% @about_section.photos.each do |photo| %>
-              <%= attachment_image_tag photo, :large, class: "carousel-image", alt: "Yoga et randonnée en Ubaye avec Jennifer Camp" %>
-            <% end %>
+        <%= link_to hikes_path, class: "acc-porte" do %>
+          <figure><%= image_tag "accueil_rando_yoga.webp", alt: "Séance de yoga en plein air pendant un séjour rando yoga" %></figure>
+          <div>
+            <h3>Randonnée Yoga</h3>
+            <p>Marchez, respirez, pratiquez. Des sorties qui mêlent randonnée, yoga et reconnexion à soi au cœur de la nature de l’Ubaye.</p>
+            <span class="acc-porte-lieu">Sorties et séjours en montagne</span>
+          </div>
+        <% end %>
+
+        <%= link_to randonnee_path, class: "acc-porte" do %>
+          <figure><%= image_tag "rando_carousel_2.jpg", alt: "Groupe en randonnée guidée au bord d’un lac de montagne" %></figure>
+          <div>
+            <h3>Randonnée guidée</h3>
+            <p>Je vous accompagne autour de Barcelonnette et Pra Loup pour vivre des randonnées guidées, pensées pour respirer, marcher et vous reconnecter à l'essentiel.</p>
+            <span class="acc-porte-lieu">Demi-journée, journée ou sur mesure</span>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <%# ---------- Prochains événements : planning + séjours ---------- %>
+  <section class="acc-section acc-evenements" id="evenements">
+    <div class="acc-wrap">
+      <div class="acc-tete">
+        <h2>Prochains Événements Yoga &amp; Rando Yoga</h2>
+        <div class="acc-actions">
+          <%= link_to "Voir tous les cours de yoga", courses_path, class: "acc-bouton acc-bouton-plein" %>
+          <%= link_to "Voir toutes les randonnées", hikes_path, class: "acc-bouton acc-bouton-trait" %>
+        </div>
+      </div>
+
+      <div class="acc-evenements-grille">
+        <div>
+          <% slots = weekly_slots(@recurring_courses) %>
+          <% if slots.any? %>
+            <h3>Chaque semaine</h3>
+            <ul class="acc-planning">
+              <% slots.each do |slot| %>
+                <% course = slot[:course] %>
+                <li>
+                  <%= link_to course_path(course) do %>
+                    <span class="acc-quand">
+                      <span class="acc-jour acc-jour-<%= slot[:weekday] %>"><%= ApplicationHelper::WEEKDAYS[slot[:weekday]] %></span>
+                      <span class="acc-heure"><%= slot[:time].strftime("%Hh%M") %><%= ", #{course.duration.downcase}" if course.duration.present? %></span>
+                    </span>
+                    <span class="acc-quoi">
+                      <% if course.photo.attached? %>
+                        <%= attachment_image_tag course.photo, :thumb, alt: "" %>
+                      <% else %>
+                        <%= image_tag "default_course.jpg", alt: "" %>
+                      <% end %>
+                      <span>
+                        <span class="acc-titre"><%= course.title %></span>
+                        <span class="acc-ou"><%= course.location %></span>
+                      </span>
+                    </span>
+                    <% if course.price.present? %>
+                      <span class="acc-prix"><%= number_with_precision(course.price, precision: 2, separator: ",", delimiter: " ", strip_insignificant_zeros: true) %> €</span>
+                    <% end %>
+                  <% end %>
+                </li>
+              <% end %>
+            </ul>
+          <% end %>
+
+          <% if @upcoming_courses.present? %>
+            <h3 class="acc-sous-titre">Prochaines dates</h3>
+            <ul class="acc-planning">
+              <% @upcoming_courses.each do |course| %>
+                <li>
+                  <%= link_to course_path(course) do %>
+                    <span class="acc-quand">
+                      <span class="acc-jour acc-jour-<%= course.start_time.to_date.cwday %>"><%= l(course.start_time.to_date, format: "%-d %b") %></span>
+                      <span class="acc-heure"><%= l(course.start_time.to_date, format: "%A").capitalize %>, <%= course.start_time.strftime("%Hh%M") %></span>
+                    </span>
+                    <span class="acc-quoi">
+                      <% if course.photo.attached? %>
+                        <%= attachment_image_tag course.photo, :thumb, alt: "" %>
+                      <% else %>
+                        <%= image_tag "default_course.jpg", alt: "" %>
+                      <% end %>
+                      <span>
+                        <span class="acc-titre"><%= course.title %></span>
+                        <span class="acc-ou"><%= course.location %></span>
+                      </span>
+                    </span>
+                    <% if course.price.present? %>
+                      <span class="acc-prix"><%= number_with_precision(course.price, precision: 2, separator: ",", delimiter: " ", strip_insignificant_zeros: true) %> €</span>
+                    <% end %>
+                  <% end %>
+                </li>
+              <% end %>
+            </ul>
           <% else %>
-            <%= image_tag "diapo 1.jpg", class: "carousel-image", alt: "Yoga et randonnée en Ubaye avec Jennifer Camp" %>
-            <%= image_tag "diapo 2.jpg", class: "carousel-image", alt: "Yoga et randonnée en Ubaye avec Jennifer Camp" %>
-            <%= image_tag "diapo 3.jpg", class: "carousel-image", alt: "Yoga et randonnée en Ubaye avec Jennifer Camp" %>
-            <%= image_tag "diapo 4.jpg", class: "carousel-image", alt: "Yoga et randonnée en Ubaye avec Jennifer Camp" %>
-            <%= image_tag "diapo 5.jpg", class: "carousel-image", alt: "Yoga et randonnée en Ubaye avec Jennifer Camp" %>
+            <p class="acc-note">Aucun cours de yoga ponctuel prévu prochainement.</p>
           <% end %>
         </div>
-      </div>
 
-      <div class="carousel-controls">
-        <button type="button"
-                class="carousel-arrow"
-                data-action="click->carousel#previous">
-          ←
-        </button>
-        <button type="button"
-                class="carousel-arrow"
-                data-action="click->carousel#next">
-          →
-        </button>
-      </div>
-    </div>
-
-    <!-- Colonne droite : Texte -->
-<div class="about-text">
-  <h3><%= @about_section.title.presence || "RANDONNÉE & YOGA POUR SE RECONNECTER À L’ESSENTIEL" %></h3>
-
-  <% if @about_section.body.present? %>
-    <%= simple_format(@about_section.body, {}, wrapper_tag: "p") %>
-  <% else %>
-    <!-- Texte de fallback si aucun texte n'a encore été sauvegardé -->
-    <p>Je vous invite à venir vous déposer sur un tapis de yoga...</p>
-    <p>Le yoga, c’est l’union...</p>
-    <p>Le Vinyasa est une pratique...</p>
-    <p>Professeure de yoga Vinyasa...</p>
-    <p><strong>Les mercredis...</strong></p>
-  <% end %>
-</div>
-
-
-
-  </div>
-</div>
-
-
-
-<div class="presentation-section">
-  <div class="presentation-container">
-
-    <% if user_signed_in? && current_user.admin? && @presentation.present? && @presentation.persisted? %>
-      <%= link_to edit_presentation_path(@presentation),
-          class: "presentation-edit-button" do %>
-        ✏️ Modifier la section
-      <% end %>
-    <% end %>
-
-    <div class="presentation-text">
-      <span class="presentation-badge">Présentation</span>
-
-      <%# Sécurisé, permet les retours à la ligne et le HTML proprement %>
-      <%= simple_format(@presentation.content.presence || "Aucun texte disponible pour le moment.") %>
-    </div>
-
-    <div class="presentation-photo">
-      <% if @presentation.photo.attached? %>
-        <%= attachment_image_tag @presentation.photo, :medium, class: "presentation-image", alt: "Jennifer Camp, professeure de yoga et accompagnatrice en montagne" %>
-      <% else %>
-        <%= image_tag "meditation.jpg", class: "presentation-image", alt: "Jennifer Camp, professeure de yoga et accompagnatrice en montagne" %>
-      <% end %>
-    </div>
-
-  </div>
-</div>
-
-
-<!-- 🔸 FIN SECTION PRÉSENTATION 🔸 -->
-
-
-<div class="practice-section">
-  <div class="practice-container">
-
-    <h2 class="practice-title">Pratiquons ensemble</h2>
-    <p class="practice-subtitle">
-      Deux expériences complémentaires pour prendre soin de vous&nbsp;:&nbsp;
-      <span class="practice-highlight">sur le tapis</span> et
-      <span class="practice-highlight">en pleine nature</span>.
-    </p>
-
-    <div class="practice-cards">
-
-      <!-- CARTE YOGA -->
-      <article class="practice-card">
-        <div class="practice-card-header">
-          <div class="practice-avatar-wrapper yoga">
-            <%= image_tag "yoga.jpg", class: "practice-avatar-large", alt: "Cours de yoga à Barcelonnette (Ubaye)" %>
-          </div>
-          <span class="practice-chip yoga-chip">🧘‍♀️ Studio & Plein air</span>
-        </div>
-
-        <div class="practice-card-body">
-          <h3 class="practice-card-title">Yoga</h3>
-          <p class="practice-card-description">
-            Détendez votre esprit, renforcez votre corps et retrouvez de
-            la fluidité dans le mouvement grâce au Vinyasa accessible à
-            tous les niveaux.
-          </p>
-          <a href="<%= courses_path %>" class="practice-card-button">
-            Voir les cours de yoga →
-          </a>
-        </div>
-      </article>
-
-      <!-- CARTE RANDONNÉE YOGA -->
-      <article class="practice-card">
-        <div class="practice-card-header">
-          <div class="practice-avatar-wrapper rando">
-            <%= image_tag "rando_nature.jpg", class: "practice-avatar-large", alt: "Randonnée yoga bien-être dans la vallée de l’Ubaye" %>
-          </div>
-          <span class="practice-chip rando-chip">⛰️ Nature & Marche</span>
-        </div>
-
-        <div class="practice-card-body">
-          <h3 class="practice-card-title">Randonnée Yoga</h3>
-          <p class="practice-card-description">
-            Marchez, respirez, pratiquez. Des sorties qui mêlent
-            randonnée, yoga et reconnexion à soi au cœur de la nature de l’Ubaye.
-          </p>
-          <a href="<%= hikes_path %>" class="practice-card-button">
-            Voir les randonnées →
-          </a>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</div>
-
-
-
-
-
-
-
-<div class="events-section" id="evenements">
-  <h2 class="event-title1">Prochains Événements Yoga &amp; Rando Yoga</h2>
-
-  <div class="events-container">
-    <% weekdays = {
-      1 => "Lundi",
-      2 => "Mardi",
-      3 => "Mercredi",
-      4 => "Jeudi",
-      5 => "Vendredi",
-      6 => "Samedi",
-      7 => "Dimanche"
-    } %>
-
-    <%# === 1. Cours de yoga RÉGULIERS (hebdomadaires) === %>
-    <% if @recurring_courses.present? %>
-      <% @recurring_courses.each do |course| %>
-        <div class="event-row">
-          <!-- Image -->
-          <div class="event-image">
-            <% if course.photo&.attached? %>
-              <%= attachment_image_tag course.photo, :thumb, class: "event-photo", alt: course.title %>
-            <% else %>
-              <%= image_tag "default_course.jpg", class: "event-photo", alt: course.title %>
-            <% end %>
-          </div>
-
-          <div class="event-details">
-            <h3 class="event-title"><%= course.title %></h3>
-
-            <p class="event-info">
-              <strong>Type :</strong>&nbsp;Cours de yoga régulier
-            </p>
-
-            <% schedules = course.course_schedules
-                               .reject { |cs| cs.weekday.blank? || cs.time.blank? }
-                               .sort_by { |cs| [cs.weekday, cs.time] } %>
-
-            <% if schedules.any? %>
-              <% formatted_slots = schedules.map { |cs|
-                   "#{weekdays[cs.weekday]} à #{cs.time.strftime('%Hh%M')}"
-                 }.join(" • ")
-              %>
-              <p class="event-info">
-                <strong>Horaires hebdomadaires :</strong>&nbsp;
-                <%= formatted_slots %>
-              </p>
-            <% end %>
-
-            <% if course.price.present? %>
-              <p class="event-info">
-                <strong>Tarif :</strong>&nbsp;
-                <%= number_with_precision(course.price, precision: 2, separator: ",", delimiter: " ") %> €
-              </p>
-            <% end %>
-
-            <a href="<%= course_path(course) %>" class="event-button">Plus d'informations →</a>
-          </div>
-        </div>
-      <% end %>
-    <% end %>
-
-    <%# === 2. Prochains COURS PONCTUELS (non récurrents) === %>
-    <% if @upcoming_courses.present? %>
-      <% @upcoming_courses.each do |course| %>
-        <div class="event-row">
-          <!-- Image -->
-          <div class="event-image">
-            <% if course.photo&.attached? %>
-              <%= attachment_image_tag course.photo, :thumb, class: "event-photo", alt: course.title %>
-            <% else %>
-              <%= image_tag "default_course.jpg", class: "event-photo", alt: course.title %>
-            <% end %>
-          </div>
-
-          <div class="event-details">
-            <h3 class="event-title"><%= course.title %></h3>
-
-            <% if course.start_time.present? %>
-              <span class="event-info">
-                <strong>Date :</strong>&nbsp;
-                <%= l(course.start_time.to_date, format: "%A %d %B %Y") %>
-                à <%= course.start_time.strftime("%Hh%M") %>
-              </span>
-            <% end %>
-
-            <% if course.price.present? %>
-              <span class="event-info">
-                <strong>Tarif :</strong>&nbsp;
-                <%= number_with_precision(course.price, precision: 2, separator: ",", delimiter: " ") %> €
-              </span>
-            <% end %>
-
-            <a href="<%= course_path(course) %>" class="event-button">Plus d'informations →</a>
-          </div>
-        </div>
-      <% end %>
-    <% else %>
-      <p class="no-event">Aucun cours de yoga ponctuel prévu prochainement.</p>
-    <% end %>
-
-    <%# === 3. Prochaine RANDONNÉE YOGA === %>
-    <% if @next_hike %>
-      <div class="event-row">
-        <!-- Image de la rando -->
-        <div class="event-image">
-          <% if @next_hike.photo&.attached? %>
-            <%= attachment_image_tag @next_hike.photo, :thumb, class: "event-photo", alt: @next_hike.title %>
+        <div>
+          <h3>Séjours rando &amp; yoga</h3>
+          <% if @upcoming_hikes.any? %>
+            <div class="acc-sejours">
+              <% @upcoming_hikes.each_with_index do |hike, index| %>
+                <%= link_to hike_path(hike), class: "acc-sejour#{' acc-sejour-vedette' if index.zero?}" do %>
+                  <% if hike.photo.attached? %>
+                    <%= attachment_image_tag hike.photo, :card, alt: hike.title %>
+                  <% else %>
+                    <%= image_tag "default_hike.jpg", alt: hike.title %>
+                  <% end %>
+                  <div>
+                    <h4><%= hike.title %></h4>
+                    <p class="acc-infos">
+                      <%= hike.location %>, <%= stay_dates(hike) %>
+                      <% if hike.price.present? %><br><span class="acc-prix-sejour"><%= hike.price %> €</span><% end %>
+                    </p>
+                  </div>
+                <% end %>
+              <% end %>
+            </div>
           <% else %>
-            <%= image_tag "default_hike.jpg", class: "event-photo", alt: @next_hike.title %>
+            <p class="acc-note">Aucune randonnée prévue prochainement.</p>
           <% end %>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="event-details">
-          <h3 class="event-title"><%= @next_hike.title %></h3>
+  <%# ---------- Présentation de Jennifer ---------- %>
+  <section class="acc-section acc-jennifer">
+    <div class="acc-wrap acc-jennifer-grille">
+      <div class="acc-jennifer-photo">
+        <% if @presentation.photo.attached? %>
+          <%= attachment_image_tag @presentation.photo, :medium, alt: "Jennifer Camp, professeure de yoga et accompagnatrice en montagne" %>
+        <% else %>
+          <%= image_tag "meditation.jpg", alt: "Jennifer Camp, professeure de yoga et accompagnatrice en montagne" %>
+        <% end %>
+      </div>
 
-          <% if @next_hike.date.present? && @next_hike.time.present? %>
-            <% datetime = DateTime.new(
-                  @next_hike.date.year,
-                  @next_hike.date.month,
-                  @next_hike.date.day,
-                  @next_hike.time.hour,
-                  @next_hike.time.min
-                ) %>
-            <span class="event-info">
-              <strong>Départ :</strong>&nbsp;<%= l(datetime, format: :long) %>
-            </span>
-          <% elsif @next_hike.date.present? %>
-            <span class="event-info">
-              <strong>Départ :</strong>&nbsp;<%= l(@next_hike.date, format: "%A %d %B %Y") %>
-            </span>
+      <div class="acc-jennifer-texte">
+        <% if user_signed_in? && current_user.admin? && @presentation.persisted? %>
+          <%= link_to "✏️ Modifier la section", edit_presentation_path(@presentation), class: "acc-admin" %>
+        <% end %>
+
+        <h2>Présentation</h2>
+        <% parts = presentation_parts(@presentation.content) %>
+        <% if parts[:head].present? %>
+          <%= simple_format(parts[:head]) %>
+        <% else %>
+          <p>Aucun texte disponible pour le moment.</p>
+        <% end %>
+
+        <% if parts[:rest].present? %>
+          <details>
+            <summary><span class="acc-ouvrir">Lire la suite</span><span class="acc-fermer">Réduire</span></summary>
+            <%= simple_format(parts[:rest]) %>
+          </details>
+        <% end %>
+
+        <% if parts[:motto].present? %>
+          <p class="acc-devise"><%= parts[:motto] %></p>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <%# ---------- Texte d’accueil : carrousel + introduction, puis une carte par pratique ---------- %>
+  <section class="acc-section" id="pratiques">
+    <div class="acc-wrap">
+      <% if user_signed_in? && current_user.admin? %>
+        <%= link_to "✏️ Modifier la section", edit_about_section_path(@about_section), class: "acc-admin" %>
+      <% end %>
+
+      <div class="acc-tete">
+        <h2><%= display_title(@about_section.title.presence || "RANDONNÉE & YOGA POUR SE RECONNECTER À L’ESSENTIEL") %></h2>
+      </div>
+
+      <% blocks = about_blocks(@about_section.body) %>
+      <div class="acc-apropos">
+        <div class="acc-carrousel" data-controller="carousel">
+          <div class="acc-carrousel-fenetre">
+            <div class="acc-carrousel-piste" data-carousel-target="track">
+              <% if @about_section.photos.attached? %>
+                <% @about_section.photos.each do |photo| %>
+                  <%= attachment_image_tag photo, :large, class: "carousel-image", alt: "Yoga et randonnée en Ubaye avec Jennifer Camp" %>
+                <% end %>
+              <% else %>
+                <% (1..5).each do |n| %>
+                  <%= image_tag "diapo #{n}.jpg", class: "carousel-image", alt: "Yoga et randonnée en Ubaye avec Jennifer Camp" %>
+                <% end %>
+              <% end %>
+            </div>
+          </div>
+          <div class="acc-carrousel-fleches">
+            <button type="button" data-action="click->carousel#previous" aria-label="Photo précédente">←</button>
+            <span data-carousel-target="counter"></span>
+            <button type="button" data-action="click->carousel#next" aria-label="Photo suivante">→</button>
+          </div>
+        </div>
+
+        <div class="acc-intro">
+          <% blocks[:intro].each do |paragraph| %>
+            <%= simple_format(paragraph) %>
           <% end %>
-
-          <% if @next_hike.price.present? %>
-            <span class="event-info">
-              <strong>Tarif :</strong>&nbsp;<%= @next_hike.price %> €
-            </span>
-          <% end %>
-
-          <a href="<%= hike_path(@next_hike) %>" class="event-button">Plus d'informations →</a>
         </div>
       </div>
-    <% else %>
-      <p class="no-event">Aucune randonnée prévue prochainement.</p>
-    <% end %>
-  </div>
 
-  <!-- Liens vers toutes les sessions -->
-  <div class="event-links">
-    <a href="<%= courses_path %>" class="events-link">Voir tous les cours de yoga</a>
-    <a href="<%= hikes_path %>" class="events-link">Voir toutes les randonnées</a>
-  </div>
-</div>
+      <% if blocks[:cards].any? %>
+        <div class="acc-pratiques">
+          <% blocks[:cards].each do |title, paragraph| %>
+            <div class="acc-pratique">
+              <h3><%= title %></h3>
+              <%= simple_format(paragraph) %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
 
-
-
-
-<div class="image-section">
-  <div class="image-container">
-    <%= image_tag asset_path('paysage_2.jpg'), class: 'main-image', alt: 'Paysage de montagne dans la vallée de l’Ubaye' %>
-    <%= image_tag asset_path('1.jpg'), class: 'small-image top-right', alt: 'Randonnée yoga en montagne près de Barcelonnette' %>
-    <%= image_tag asset_path('2.jpg'), class: 'small-image bottom-left', alt: 'Pratique du yoga en pleine nature en Ubaye' %>
-  </div>
-</div>
-
-<div class="contact-section" id="contact">
-  <div class="contact-container">
-
-    <!-- Bloc texte / contact -->
-    <div class="contact-info">
-      <h2>Contact</h2>
-
-      <p class="contact-tagline">
-        Une question sur les cours de yoga ou les randonnées bien-être ?<br>
-      </p>
-
-      <div class="contact-details">
-        <p><strong>Jennifer CAMP</strong></p>
-        <p>
-          📞
-          <a href="tel:+33695218666">
-            06&nbsp;95&nbsp;21&nbsp;86&nbsp;66
-          </a>
-        </p>
-        <p>
-          ✉️
-          <a href="mailto:jennypraloup@gmail.com">
-            jennypraloup@gmail.com
-          </a>
-        </p>
-      </div>
-
-      <div class="contact-actions">
-        <a href="tel:+33695218666" class="contact-cta-button">
-          Appeler
-        </a>
-        <a href="mailto:jennypraloup@gmail.com" class="contact-cta-button contact-cta-secondary">
-          Envoyer un email
-        </a>
-      </div>
+      <% if blocks[:extras] %>
+        <div class="acc-encart">
+          <p><%= blocks[:extras] %></p>
+          <div class="acc-actions">
+            <%= link_to "Cours particuliers", cours_particuliers_path, class: "acc-bouton acc-bouton-blanc" %>
+            <%= link_to "EVJF & entreprises", evjf_entreprises_path, class: "acc-bouton acc-bouton-blanc" %>
+          </div>
+        </div>
+      <% end %>
     </div>
+  </section>
 
-    <!-- Image à droite -->
-    <div class="contact-image-wrapper">
-      <%= image_tag asset_path('neige.jpg'), alt: "Séjour bien-être à Pra Loup et Barcelonnette" %>
+  <%# ---------- Galerie ---------- %>
+  <section class="acc-galerie" aria-label="Photos">
+    <div class="acc-wrap acc-mosaique">
+      <%= image_tag "galerie_neige.webp", alt: "Groupe faisant du yoga dans la neige face aux sommets" %>
+      <%= image_tag "galerie_bouquetins.webp", alt: "Bouquetins sur un muret de pierres en Ubaye" %>
+      <%= image_tag "1.jpg", alt: "Posture sur la tête dans un vallon de l’Ubaye" %>
+      <%= image_tag "galerie_meditation.webp", alt: "Méditation face aux montagnes" %>
+      <%= image_tag "rando_carousel_8.jpg", alt: "Pause de groupe au sommet" %>
     </div>
+  </section>
 
+  <%# ---------- Contact ---------- %>
+  <section class="acc-section acc-contact" id="contact">
+    <div class="acc-wrap acc-contact-grille">
+      <div>
+        <h2>Contact</h2>
+        <p class="acc-accroche">Une question sur les cours de yoga ou les randonnées bien-être ?</p>
+        <div class="acc-coordonnees">
+          <span>Jennifer CAMP</span>
+          <a href="tel:+33695218666">06&nbsp;95&nbsp;21&nbsp;86&nbsp;66</a>
+          <a href="mailto:jennypraloup@gmail.com">jennypraloup@gmail.com</a>
+        </div>
+        <div class="acc-actions">
+          <a class="acc-bouton acc-bouton-plein" href="tel:+33695218666">Appeler</a>
+          <a class="acc-bouton acc-bouton-trait" href="mailto:jennypraloup@gmail.com">Envoyer un email</a>
+        </div>
+      </div>
+      <%= image_tag "neige.jpg", alt: "Séjour bien-être à Pra Loup et Barcelonnette" %>
+    </div>
+  </section>
+
+  <%# ---------- Barre d’action mobile ---------- %>
+  <div class="acc-barre-mobile">
+    <a class="acc-bouton acc-bouton-plein" href="tel:+33695218666">Appeler</a>
+    <a class="acc-bouton acc-bouton-trait" href="mailto:jennypraloup@gmail.com">Écrire</a>
   </div>
 </div>
