@@ -54,16 +54,11 @@
     </div>
 
     <section class="local-seo-content">
-      <h2>Randonnée à Barcelonnette et séjours rando yoga en Ubaye</h2>
-      <p>
-        Partez avec Jennifer Camp, accompagnatrice en montagne et professeure de yoga,
-        pour une randonnée autour de Barcelonnette, Pra Loup et dans la vallée de l’Ubaye.
-        Les sorties associent marche, nature, respiration et pratique du yoga.
-      </p>
-      <p>
-        Découvrez les prochaines randonnées yoga, journées en montagne, treks et séjours
-        bien-être, avec les dates, lieux et tarifs de chaque expérience.
-      </p>
+      <% if user_signed_in? && current_user.admin? %>
+        <%= link_to "✏️ Modifier le texte", edit_hikes_intro_path, class: "acc-admin" %>
+      <% end %>
+      <h2><%= @hikes_intro.title %></h2>
+      <%= simple_format(@hikes_intro.body) %>
     </section>
 
     <a href="<%= root_path %>" class="btn btn-secondary" data-turbo="false">← Retour à l'accueil</a>

@@ -19,6 +19,7 @@ Rails.application.routes.draw do
   resources :contacts, only: [:new, :create]
   resources :presentations, only: [:edit, :update]
   resource :about_section, only: [:edit, :update]
+  resource :hikes_intro, only: [:edit, :update]
 
 
   namespace :admin do

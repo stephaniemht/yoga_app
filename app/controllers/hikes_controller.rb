@@ -3,6 +3,7 @@ class HikesController < ApplicationController
 
   def index
     @hikes = Hike.order(date: :asc)
+    @hikes_intro = HikesIntro.current
   end
 
   def show
