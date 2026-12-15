@@ -41,8 +41,8 @@
               <% if course.duration.present? %>
                 <span class="acc-heure">Durée du cours : <%= course.duration.downcase %></span>
               <% end %>
-              <% if schedules.any? && course.start_time.present? %>
-                <span class="acc-heure">Prochaine date ponctuelle : <%= l(course.start_time.to_date, format: "%-d %B %Y") %> à <%= short_time(course.start_time) %></span>
+              <% if schedules.any? && (prochaine = next_session_phrase(course)) %>
+                <span class="acc-heure"><%= prochaine %></span>
               <% end %>
             </span>
 

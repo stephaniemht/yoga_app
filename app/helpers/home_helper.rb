@@ -91,6 +91,15 @@ module HomeHelper
     "du #{l(hike.date, format: start_format)} au #{l(hike.end_date, format: '%-d %B %Y')}"
   end
 
+  # Cours régulier avec une date précise à venir : "Prochaine séance : lundi 21 décembre à 17h15".
+  # Rien une fois la date passée.
+  def next_session_phrase(course)
+    return unless course.recurring? && course.start_time&.future?
+
+    format = course.start_time.year == Date.current.year ? "%A %-d %B" : "%A %-d %B %Y"
+    "Prochaine séance : #{l(course.start_time.to_date, format: format)} à #{short_time(course.start_time)}"
+  end
+
   # "1 journée" / "4 jours"
   def stay_length(hike)
     days = (hike.end_date.to_date - hike.date.to_date).to_i + 1

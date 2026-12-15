@@ -123,7 +123,7 @@
 
       <!-- Bloc pour les cours PONCTUELS -->
       <div class="form-group" style="margin-top: 20px;">
-        <%= f.label :start_time, "Date et heure du cours (si cours ponctuel)" %>
+        <%= f.label :start_time, "Date et Heure d'une prochaine séance (optionnel)" %>
         <%= f.text_field :start_time,
               class: "form-control",
               value: (@course.start_time ? @course.start_time.strftime("%Y-%m-%d %H:%M") : ""),
@@ -131,6 +131,9 @@
                 controller: "flatpickr",
                 flatpickr_enable_time_value: true
               } %>
+        <small class="text-muted d-block" style="margin-top: 4px;">
+          Utilise ce champ pour un cours ponctuel (atelier, événement) ou pour planifier la prochaine date précise.
+        </small>
       </div>
     </div>
 

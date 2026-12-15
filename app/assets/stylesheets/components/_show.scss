@@ -193,6 +193,7 @@
   margin: 0;
 }
 .fiche-infos dd + dd { margin-top: 2px; }
+.fiche-infos dd.fiche-note { font: 400 0.9rem/1.4 var(--font-text); color: var(--color-brume); margin-top: 6px; }
 .fiche-description {
   font-size: 1.04rem;
   line-height: 1.75;

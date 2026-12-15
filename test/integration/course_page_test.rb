@@ -26,6 +26,18 @@ class CoursePageTest < ActionDispatch::IntegrationTest
     assert_select ".admin-actions", 0
   end
 
+  test "un cours régulier affiche sa prochaine séance tant qu'elle est à venir" do
+    @course.update!(start_time: Time.zone.local(2030, 1, 7, 17, 15))
+    get course_path(@course)
+    assert_select ".fiche-infos dd", "Tous les mardis à 8h"
+    assert_select ".fiche-infos dd.fiche-note", "Prochaine séance : lundi 7 janvier 2030 à 17h15"
+
+    @course.update!(start_time: 2.days.ago)
+    get course_path(@course)
+    assert_select ".fiche-infos dd.fiche-note", 0
+    assert_select ".fiche-infos > div:first-child dd", 1
+  end
+
   test "l'admin garde ses boutons Modifier et Supprimer" do
     sign_in @admin
     get course_path(@course)
